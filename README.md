@@ -6,6 +6,10 @@ Choose **Compare two** to read campaigns side by side. Your notebook saves draft
 
 [Open live demo](https://ugur10.github.io/marketing-museum/)
 
+![Desktop preview](docs/home-1440.png)
+
+[Mobile view](docs/home-390.png) · [In use](docs/detail-1440.png)
+
 ## Local use
 
 Open `index.html` in a browser. No build or account required.
