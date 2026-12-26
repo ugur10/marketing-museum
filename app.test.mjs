@@ -1,0 +1,92 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+
+const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+const js = html.split("<script>")[1].split("</script>")[0];
+
+// Each test gets a new storage partition and minimal document.
+function check(name, scenario) {
+  test(name, () => {
+    const nodes = new Map();
+    const storage = new Map();
+    const document = {
+      querySelector(key) {
+        if (!nodes.has(key)) nodes.set(key, { querySelector: () => null });
+        return nodes.get(key);
+      },
+      querySelectorAll: () => [],
+    };
+    runInNewContext(js + "\n" + scenario, {
+      assert,
+      document,
+      window: { scrollTo() {} },
+      confirm: () => true,
+      localStorage: { getItem: (k) => storage.get(k), setItem: (k, v) => storage.set(k, v) },
+    });
+  });
+}
+
+check(
+  "Six illustrated studies and original links",
+  `
+  assert.equal(exhibits.length,6);
+  exhibits.forEach((e,i)=>{assert.match(e[9],/^https:/);
+  assert.match(art(i),/<svg/)})
+`,
+);
+
+check(
+  "Identity navigation stays in the collection",
+  `
+  gallery('Identity');
+  openCase(1);
+  assert.match(root.innerHTML,/Next · Spotify/)
+`,
+);
+
+check(
+  "Search by title and year",
+  `
+  search='jacket';
+  assert.ok(matches(2));
+  assert.ok(!matches(0));
+  search='2019';
+  assert.ok(matches(5))
+`,
+);
+
+check(
+  "Draft persists as plain text",
+  `
+  openCase(2);
+  document.querySelector('#draft').oninput({target:{value:'<title>'}});
+  gallery('Saved');
+  assert.match(root.innerHTML,/Patagonia/);
+  openCase(2);
+  assert.equal(document.querySelector('#draft').value,'<title>');
+  assert.equal(loadData(key,{})[2].saved,true)
+`,
+);
+
+check(
+  "Removal clears the saved item",
+  `
+  openCase(3);
+  saveNote();
+  saveNote();
+  assert.equal(notes[3],undefined)
+`,
+);
+
+check(
+  "Comparison avoids duplicate campaigns",
+  `
+  document.querySelector('#choice0').value='3'
+  document.querySelector('#choice1').value='3'
+  pair(0)
+  assert.match(document.querySelector('#study0').innerHTML,/Wrapped/)
+  assert.match(document.querySelector('#study1').innerHTML,/Shot on iPhone/)
+`,
+);

@@ -1,0 +1,35 @@
+import { chromium } from "playwright";
+import { mkdir, readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+
+const html = await readFile("index.html", "utf8");
+const browser = await chromium.launch({ headless: true });
+try {
+  await mkdir("docs", { recursive: true });
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({
+      viewport: { width, height: width === 390 ? 844 : 960 },
+      reducedMotion: "reduce",
+    });
+    const errors = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+    await page.route("https://preview.test/**", (route) =>
+      route.fulfill({ contentType: "text/html; charset=utf-8", body: html }),
+    );
+    await page.goto("https://preview.test/marketing-museum/");
+    const capture = async (name) => {
+      assert.deepEqual(errors, []);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await page.screenshot({ path: "docs/" + name + "-" + width + ".png", fullPage: true });
+    };
+    await page.locator("h1").waitFor();
+    await capture("home");
+    await page.getByText("Compare two", { exact: false }).click();
+    await page.getByLabel("Study 1").selectOption("3");
+    await page.getByText("Wrapped", { exact: true }).waitFor();
+    await capture("detail");
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}

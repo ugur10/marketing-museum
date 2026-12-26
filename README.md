@@ -1,2 +1,13 @@
-# marketing-museum
-Six campaign studies with original illustrations, side-by-side comparisons and a writing notebook.
+# Marketing Museum
+
+Study six campaigns through original poster illustrations, primary sources and short writing exercises.
+
+Choose **Compare two** to read campaigns side by side. Your notebook saves drafts in this browser and exports them as plain text.
+
+[Open live demo](https://ugur10.github.io/marketing-museum/)
+
+## Local use
+
+Open `index.html` in a browser. No build or account required.
+
+Run `node --test` with Node.js 22 or later. For browser checks and screenshots, install Playwright with `npm install --no-save --package-lock=false playwright@1.56.1`, then run `npx playwright install chromium` and `node capture.mjs`.

@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8f2" />
+    <title>Marketing Museum</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #faf8f2;
+        font:
+          16px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          system-ui,
+          sans-serif;
+        color: #19191b;
+        font-variant-numeric: tabular-nums;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      blockquote,
+      figure {
+        margin: 0;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        transition:
+          transform 0.22s,
+          opacity 0.2s,
+          background 0.2s;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button:hover:not(:disabled) {
+        opacity: 0.82;
+      }
+      button:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+      button,
+      a,
+      input,
+      select {
+        touch-action: manipulation;
+      }
+      :focus-visible {
+        outline: 3px solid #467aff;
+        outline-offset: 4px;
+      }
+      button,
+      a {
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.06;
+        letter-spacing: -0.045em;
+      }
+      small {
+        font-size: 13px;
+      }
+      .enter {
+        animation: in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      nav,
+      main {
+        width: min(1190px, 90%);
+        margin: auto;
+      }
+      nav,
+      .intro,
+      .filters,
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      nav {
+        height: 90px;
+        border-bottom: 1px solid #cac8bf;
+        font-size: 15px;
+      }
+      .mark {
+        font: bold 46px Georgia;
+        letter-spacing: -0.1em;
+        display: flex;
+        align-items: center;
+      }
+      .mark span {
+        color: #cb4925;
+      }
+      .mark small {
+        font: 600 16px system-ui;
+        letter-spacing: -0.6px;
+        margin-left: 20px;
+      }
+      .intro {
+        padding: 60px 0 44px;
+        align-items: end;
+        gap: 30px;
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(72px, 9vw, 132px)/0.91 Georgia,
+          serif;
+        letter-spacing: -0.075em;
+      }
+      em {
+        color: #bc4123;
+      }
+      p,
+      .exercise {
+        font-size: clamp(17px, 1.5vw, 21px);
+        line-height: 1.55;
+        letter-spacing: -0.015em;
+      }
+      .intro p {
+        max-width: 370px;
+        margin: 0 4% 8px 0;
+      }
+      .filters {
+        justify-content: flex-start;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 10px 0 26px;
+      }
+      .filters button,
+      .exercise button {
+        padding: 9px 16px;
+        font-size: 14px;
+        border-radius: 30px;
+      }
+      [aria-pressed="true"],
+      .exercise button {
+        background: #24231f;
+        color: #fff;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 45px 24px;
+      }
+      .item {
+        text-align: left;
+        align-self: start;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+      }
+      .item svg {
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .item:hover svg {
+        transform: translateY(-6px);
+      }
+      .item:hover {
+        opacity: 1;
+      }
+      .item:hover h2 {
+        color: #bc4123;
+      }
+      .meta,
+      .caption,
+      footer {
+        font:
+          13px/1.45 ui-monospace,
+          monospace;
+        letter-spacing: 0.04em;
+        color: #615e57;
+        margin: 18px 0 8px;
+      }
+      h2 {
+        font-size: clamp(24px, 2.8vw, 40px);
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+      }
+      footer {
+        padding: 30px 0;
+        border-top: 1px solid #cbc9c2;
+        margin-top: 72px;
+      }
+      .exhibit {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7vw;
+        padding: 48px 0;
+      }
+      .poster {
+        position: sticky;
+        top: 30px;
+        align-self: start;
+      }
+      article h1 {
+        font-size: clamp(54px, 6vw, 88px);
+        margin: 18px 0 30px;
+      }
+      article p {
+        margin-bottom: 10px;
+      }
+      article .meta {
+        margin-top: 48px;
+      }
+      article a {
+        color: #9b331c;
+        font-size: 14px;
+        text-underline-offset: 4px;
+      }
+      h3 {
+        margin: 36px 0 12px;
+        font-size: 24px;
+      }
+      .exercise {
+        background: #ebe8de;
+        margin: 30px 0;
+        padding: 28px;
+        border-radius: 4px;
+        font-size: 17px;
+      }
+      .exercise h3 {
+        margin-top: 0;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        font: inherit;
+        margin: 16px 0;
+        min-height: 132px;
+        border: none;
+        background: #fffdf7;
+        padding: 16px;
+        resize: vertical;
+      }
+      #status {
+        margin-left: 10px;
+      }
+      .next {
+        font-weight: 600;
+      }
+      @media (max-width: 760px) {
+        .intro,
+        .exhibit {
+          display: block;
+        }
+        .intro {
+          padding: 36px 0 14px;
+        }
+        .intro p {
+          margin: 20px 0;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 30px 12px;
+        }
+        .meta {
+          font-size: 11px;
+        }
+        .filters {
+          gap: 2px;
+        }
+        .filters button {
+          font-size: 13px;
+          padding: 8px;
+        }
+        .mark small {
+          font-size: 13px;
+          margin-left: 12px;
+        }
+        .mark {
+          font-size: 36px;
+        }
+        nav {
+          font-size: 13px;
+          height: 70px;
+        }
+        .poster {
+          position: static;
+          margin-bottom: 24px;
+        }
+        .poster svg {
+          max-height: 45vh;
+        }
+        .exhibit {
+          padding: 24px 0;
+        }
+        .exercise {
+          padding: 16px;
+        }
+        article .meta {
+          margin-top: 24px;
+        }
+        h2 {
+          font-size: 23px;
+        }
+      }
+      button {
+        min-height: 40px;
+      }
+      dialog {
+        max-width: min(92%, 550px);
+      }
+      @media (max-width: 500px) {
+        html {
+          overflow-wrap: break-word;
+        }
+      }
+      .filters input {
+        font: inherit;
+        font-size: 15px;
+        background: none;
+        color: inherit;
+        border: none;
+        border-bottom: 1px solid #908d84;
+        padding: 10px 0;
+        margin-left: auto;
+        width: 220px;
+      }
+      .intro h1 {
+        font-size: clamp(54px, 8.1vw, 118px);
+      }
+      .intro {
+        padding: 44px 0 32px;
+      }
+      .filters {
+        border-top: 1px solid #cac8bf;
+        padding-top: 16px;
+      }
+      .filters button:hover {
+        box-shadow: inset 0 0 0 1px #aaa;
+      }
+      .gallery {
+        gap: 44px 20px;
+      }
+      .item svg {
+        box-shadow: 0 6px 8px #342b1b0e;
+      }
+      .item:hover svg {
+        transform: translateY(-5px) rotate(-1deg);
+        box-shadow: 0 12px 24px #342b1b20;
+      }
+      .intro p {
+        max-width: 320px;
+      }
+      #status {
+        display: block;
+        margin: 12px 0 0;
+      }
+      .exhibit > * {
+        min-width: 0;
+      }
+      @media (max-width: 950px) {
+        .filters input {
+          order: 2;
+          width: 100%;
+          margin-top: 10px;
+        }
+        .intro h1 {
+          font-size: clamp(42px, 10vw, 72px);
+        }
+        .intro {
+          display: block;
+        }
+        .intro p {
+          margin-top: 20px;
+          max-width: 460px;
+        }
+        .filters {
+          gap: 4px;
+        }
+        .filters button {
+          padding: 6px 9px;
+        }
+        .gallery {
+          gap: 26px 12px;
+        }
+      }
+      @media (max-width: 390px) {
+        .mark small {
+          font-size: 12px;
+        }
+        .meta {
+          letter-spacing: 0;
+          font-size: 10px;
+        }
+      }
+      .compare {
+        color: #a7351c;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5vw;
+        padding-bottom: 50px;
+      }
+      .pair select {
+        width: 100%;
+        margin: 20px 0;
+        background: none;
+        border: 0;
+        border-block: 1px solid #aaa;
+        padding: 14px 0;
+      }
+      .pair svg {
+        max-height: 38vh;
+      }
+      .pair p,
+      main > p {
+        margin-top: 20px;
+      }
+      .pair button {
+        margin-top: 18px;
+      }
+      .back {
+        margin: 22px 0;
+      }
+      .pair .meta {
+        margin-top: 20px;
+      }
+      @media (max-width: 680px) {
+        .pair {
+          gap: 16px;
+        }
+        .pair p,
+        .pair select,
+        .pair button {
+          font-size: 14px;
+        }
+        .pair h2 {
+          font-size: 22px;
+        }
+        .pair select {
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+        .pair svg {
+          max-height: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      "use strict";
+      const root = document.querySelector("#app");
+      function show(markup) {
+        root.innerHTML = markup;
+        window.scrollTo(0, 0);
+        const h = root.querySelector("h1");
+        if (h) {
+          h.tabIndex = -1;
+          h.focus({ preventScroll: true });
+          h.style.outline = "none";
+        }
+      }
+      function loadData(key, fallback) {
+        try {
+          return JSON.parse(localStorage.getItem(key)) ?? fallback;
+        } catch {
+          return fallback;
+        }
+      }
+      function saveData(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {}
+      }
+
+      const exhibits = [
+        [
+          "Nike",
+          1988,
+          "Just Do It",
+          "Action",
+          "#fc6236",
+          "#221d1a",
+          "Nike introduced three words that asked people to start moving, whatever their level of athletic ability.",
+          "The line skips the shopping decision. It speaks to the moment someone is still sitting on the edge of the bed, deciding whether to put their shoes on.",
+          "Write a three-word invitation that a customer could act on before buying anything.",
+          "https://about.nike.com/en/newsroom/releases/nike-why-do-it-campaign/",
+        ],
+        [
+          "Coca-Cola",
+          2011,
+          "Share a Coke",
+          "Identity",
+          "#edb6c7",
+          "#c32832",
+          "In Australia, Coca-Cola put 150 popular names on packs and invited people to find someone to share one with.",
+          "A familiar shelf became a search for a person. Seeing a friend’s name gave the buyer a reason to reach out, and the product became the message.",
+          "Give an ordinary product a detail that would make someone say, “I saw this and thought of you.”",
+          "https://www.coca-colacompany.com/about-us/history/how-a-campaign-got-its-start-down-under",
+        ],
+        [
+          "Patagonia",
+          2011,
+          "Don’t Buy This Jacket",
+          "Restraint",
+          "#c5d4c4",
+          "#214b45",
+          "On Black Friday, Patagonia placed an ad in The New York Times asking readers to consider the environmental costs of a jacket.",
+          "The timing made the contradiction legible. A retailer asking for restraint on a shopping holiday earned a moment of attention. The specific costs gave that moment substance.",
+          "Describe a situation where a customer should wait to buy. What useful alternative can you offer?",
+          "https://eu.patagonia.com/dk/en/stories/planet/activism/dont-buy-this-jacket-black-friday-and-the-new-york-times/story-18615.html",
+        ],
+        [
+          "Spotify",
+          2016,
+          "Wrapped",
+          "Identity",
+          "#4332a9",
+          "#ffd983",
+          "Spotify combined personal listening histories, artist recaps and global lists into its first Wrapped campaign.",
+          "People already had the data. The recap turned it into a compact portrait they could recognize, dispute or send to a friend. The listener became the subject.",
+          "Choose one behavior your product records with consent. Turn it into a sentence someone would be proud to share.",
+          "https://newsroom.spotify.com/2024-12-04/10-years-spotify-wrapped/",
+        ],
+        [
+          "Apple",
+          2019,
+          "Shot on iPhone Challenge",
+          "Participation",
+          "#bdd7ed",
+          "#21498e",
+          "Apple invited iPhone photographers to submit images for a judged challenge. Winning photos could appear on billboards and in Apple stores.",
+          "The billboard did two jobs. It gave the photographer an audience and let passersby inspect the camera’s output at enormous scale.",
+          "What single piece of customer work could demonstrate your most important feature? Describe the permission and credit you would ask for.",
+          "https://www.apple.com/newsroom/2019/01/share-your-best-photos-shot-on-iphone/",
+        ],
+        [
+          "LEGO",
+          2019,
+          "Rebuild the World",
+          "Participation",
+          "#f8d153",
+          "#ab3227",
+          "The LEGO Group launched a campaign with Mark Ronson celebrating the creative possibilities of rebuilding familiar things.",
+          "Rebuilding is a useful verb. It gives someone who is staring at a blank page an object to start with and permission to change it.",
+          "Take a familiar object in your category. Write a one-line challenge inviting people to remake it.",
+          "https://www.lego.com/en-us/aboutus/news/2019/september/rebuild-the-world",
+        ],
+      ];
+      const key = "museum-notes-1";
+      let notes = loadData(key, {}),
+        filter = "All",
+        active = 0;
+      function art(i) {
+        const [, , , , bg, ink] = exhibits[i];
+        const repeat = (n, fn) => Array.from({ length: n }, (_, j) => fn(j)).join("");
+        const forms = [
+          repeat(
+            13,
+            (j) =>
+              `<path d="M${-35 + j * 30} 333l112 -240h14l-112 240Z" transform="rotate(${j * 2 - 12} 210 210)"/>`,
+          ),
+          repeat(
+            2,
+            (j) =>
+              `<g transform="translate(${j ? 257 : 152} 210) rotate(${j ? 24 : -24})"><rect x="-63" y="-126" width="126" height="252" rx="63" fill="none" stroke="${ink}" stroke-width="24"/><circle cy="-54" r="21"/></g>`,
+          ),
+          repeat(
+            15,
+            (j) =>
+              `<path d="M-20 ${350 - j * 9}L125 ${240 - j * 9}L170 ${277 - j * 9}L280 ${144 - j * 9}L450 ${305 - j * 9}" stroke="${ink}" stroke-width="4" fill="none"/>`,
+          ),
+          repeat(
+            24,
+            (j) =>
+              `<ellipse cx="210" cy="210" rx="149" ry="${43 + j}" transform="rotate(${j * 7.5} 210 210)" fill="none" stroke="${ink}" stroke-width="3"/>`,
+          ),
+          `<circle cx="267" cy="133" r="45" fill="#fff6dc"/><path d="M32 315L145 117L301 315Z"/><path d="M115 315L271 201L383 315Z" fill="#5780c4"/>` +
+            repeat(
+              9,
+              (j) =>
+                `<rect x="${54 + j * 10}" y="${324 + j * 6}" width="${307 - 20 * j}" height="2"/>`,
+            ),
+          repeat(4, (j) =>
+            repeat(
+              4,
+              (k) =>
+                `<g transform="translate(${86 + 82 * j} ${86 + 82 * k}) rotate(${90 * ((j + k * k) % 4)})"><path d="M-36 -36H36V36A72 72 0 0 1 -36 -36Z" fill="${(j + k) % 3 ? ink : "#fff4ce"}"/></g>`,
+            ),
+          ),
+        ];
+        return `<svg viewBox="0 0 420 420" aria-hidden="true" style="background:${bg};color:${ink}" fill="currentColor"><defs><pattern id="grain${i}" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#191411" opacity=".22"/></pattern></defs>${forms[i]}<rect width="420" height="420" fill="url(#grain${i})"/><text x="21" y="35" font-size="15" letter-spacing="2">M / 0${i + 1}</text><text x="398" y="399" text-anchor="end" font-size="15">${exhibits[i][1]}</text><text x="21" y="399" font-size="15" letter-spacing="2">${exhibits[i][3].toUpperCase()}</text></svg>`;
+      }
+      function nav() {
+        return `<nav><button onclick="gallery('All')" class="mark">M<span>.</span> <small>Marketing Museum</small></button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
+      }
+      let search = "",
+        reverse = false;
+      function downloadNotes() {
+        const content = exhibits
+          .flatMap(([brand, year, title, , , , , , prompt, url], i) =>
+            notes[i]?.saved
+              ? [brand + " · " + year + " · " + title, prompt, notes[i].text || "", url, ""]
+              : [],
+          )
+          .join("\n\n");
+        const a = document.createElement("a");
+        a.href = "data:text/plain;charset=utf-8," + encodeURIComponent(content);
+        a.download = "Campaign notebook.txt";
+        a.click();
+      }
+      function matches(i) {
+        return exhibits[i]
+          .slice(0, 4)
+          .join(" ")
+          .toLowerCase()
+          .includes(search.trim().toLowerCase());
+      }
+      function narrow(value) {
+        search = value;
+        let count = 0;
+        document.querySelectorAll(".item").forEach((el) => {
+          el.hidden = !matches(+el.dataset.index);
+          if (!el.hidden) count++;
+        });
+        document.querySelector("#empty").hidden = count > 0;
+      }
+      function compare() {
+        const choices = exhibits
+          .map((e, i) => `<option value="${i}">${e[0]} · ${e[1]}</option>`)
+          .join("");
+        show(
+          nav() +
+            `<main class="enter"><button class="back" onclick="gallery(filter)">← Collection</button><h1>Side by side</h1><p>Which idea could your audience act on today?</p><section class="pair">${[0, 1].map((j) => `<div><select aria-label="Study ${j + 1}" id="choice${j}" onchange="pair(${j})">${choices}</select><div id="study${j}"></div></div>`).join("")}</section></main>`,
+        );
+        document.querySelector("#choice1").value = "2";
+        pair(0);
+      }
+      function pair(j) {
+        const left = document.querySelector("#choice" + j);
+        const right = document.querySelector("#choice" + (1 - j));
+        if (left.value === right.value)
+          right.value = String((Number(left.value) + 1) % exhibits.length);
+        for (let k = 0; k < 2; k++) {
+          const i = Number(document.querySelector("#choice" + k).value);
+          const [brand, year, title, theme, , , , reading, prompt] = exhibits[i];
+          document.querySelector("#study" + k).innerHTML =
+            `${art(i)}<div class="meta">${brand} / ${theme}</div><h2>${title}</h2><p>${reading}</p><p><b>Try it</b><br>${prompt}</p><button class="next" onclick="openCase(${i})">Write a draft ↗</button>`;
+        }
+      }
+      function gallery(f) {
+        if (f !== filter) search = "";
+
+        filter = f;
+        const list = exhibits
+          .map((x, i) => i)
+          .filter((i) => f === "All" || exhibits[i][3] === f || (f === "Saved" && notes[i]?.saved));
+        if (reverse) list.reverse();
+        show(
+          nav() +
+            `<main class="enter"><section class="intro"><h1>${f === "Saved" ? "Your notebook." : "The campaign<br><em>collection.</em>"}</h1><p>${f === "Saved" ? "Your saved campaigns and writing exercises live in this browser." : "Six campaigns from 1988 to 2019. Explore the creative decision behind each one, then write your own version."}</p></section>
+ <div class="filters">${["All", "Action", "Identity", "Restraint", "Participation"].map((t) => `<button aria-pressed="${f === t}" onclick="gallery('${t}')">${t}</button>`).join("")}<button class="compare" onclick="compare()">Compare two ↗</button><input type="search" aria-label="Search collection" placeholder="Search brand, year or title" oninput="narrow(this.value)"><button onclick="reverse=!reverse;gallery(filter)">${reverse ? "Newest ↓" : "Oldest ↑"}</button>${f === "Saved" && list.length ? '<button onclick="downloadNotes()">Export notes ↓</button>' : ""}</div>
+ <p id="empty" hidden>${list.length ? "No matches. Try another title or year." : "Save a study or start writing to add it here."}</p>
+ <section class="gallery">${list.map((i) => `<button class="item" data-index="${i}" onclick="openCase(${i})">${art(i)}<div class="meta">${exhibits[i][0]} &nbsp; / &nbsp; ${exhibits[i][1]} <span>${notes[i]?.saved ? "Saved" : "↗"}</span></div><h2>${exhibits[i][2]}</h2></button>`).join("")}</section>
+ <footer>Independent campaign studies · Original illustrations · 1988–2019</footer></main>`,
+        );
+        document.querySelector("input").value = search;
+        narrow(search);
+      }
+      function openCase(i) {
+        const path = exhibits
+          .map((_, j) => j)
+          .filter(
+            (j) =>
+              matches(j) &&
+              (filter === "All" ||
+                exhibits[j][3] === filter ||
+                (filter === "Saved" && notes[j]?.saved)),
+          );
+        if (reverse) path.reverse();
+        const nextId = path[(path.indexOf(i) + 1) % path.length];
+
+        active = i;
+        const [name, year, title, theme, , , fact, reading, exercise, url] = exhibits[i];
+        show(
+          nav() +
+            `<main class="enter"><section class="exhibit"><div class="poster">${art(i)}<div class="caption">Study 0${i + 1} / 06 · Original illustration</div></div>
+ <article><button onclick="gallery(filter)">← Back to collection</button>
+ <div class="meta">${name} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div><h1>${title}</h1>
+ <p>${fact}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Source · ${name} ↗</a>
+ <h3>Why it works</h3><p>${reading}</p>
+ <div class="exercise"><h3>Your turn</h3><label for="draft">${exercise}</label><textarea id="draft" placeholder="Write a first draft…" maxlength="3000"></textarea>
+ <button id="save" onclick="saveNote()">Save to notebook</button><small id="status" role="status"></small></div>
+ ${path.length > 1 ? `<button class="next" onclick="openCase(${nextId})">Next · ${exhibits[nextId][0]} →</button>` : '<button class="next" onclick="gallery(filter)">Return to collection →</button>'}</article></section></main>`,
+        );
+        document.querySelector("#draft").value = notes[i]?.text || "";
+        document.querySelector("#draft").oninput = (e) => {
+          notes[i] = { text: e.target.value, saved: true };
+          persist();
+        };
+        if (notes[i]?.saved) document.querySelector("#save").textContent = "Remove from notebook";
+      }
+      function persist() {
+        const status = document.querySelector("#status");
+        try {
+          localStorage.setItem(key, JSON.stringify(notes));
+          status.textContent = notes[active]?.saved
+            ? notes[active].text.trim().split(/\s+/).filter(Boolean).length +
+              " words · Saved locally"
+            : "Removed";
+        } catch {
+          status.textContent = "Session only";
+        }
+        document.querySelector("#save").textContent = notes[active]?.saved
+          ? "Remove from notebook"
+          : "Save to notebook";
+        document.querySelector("nav").outerHTML = nav();
+      }
+      function saveNote() {
+        const i = active;
+        if (notes[i]?.saved) {
+          if (!confirm("Remove this case and its draft?")) return;
+          delete notes[i];
+          document.querySelector("#draft").value = "";
+        } else notes[i] = { text: document.querySelector("#draft").value, saved: true };
+        persist();
+      }
+      gallery("All");
+    </script>
+  </body>
+</html>
