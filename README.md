@@ -1,6 +1,6 @@
 # Marketing Museum
 
-Study six campaigns through original poster illustrations, primary sources and short writing exercises.
+Explore 25 campaigns from 1947 to 2019 by decade and theme. Missteps collects three failed launches and promotions. Each study includes an original interpretive poster, editorial analysis and a writing exercise. The original six link to brand sources. The additions link to attributed Wikipedia background articles.
 
 Choose **Compare two** to read campaigns side by side. Your notebook saves drafts in this browser and exports them as plain text.
 

@@ -517,6 +517,28 @@
           font-size: 20px;
         }
       }
+      .eras {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 32px;
+      }
+      .eras button {
+        border: 1px solid #bcb9ac;
+        border-radius: 30px;
+        padding: 9px 15px;
+        font:
+          14px Georgia,
+          serif;
+      }
+      .eras button[aria-pressed="true"],
+      .eras button:hover {
+        background: #22201b;
+        color: #fff;
+      }
+      article p {
+        max-width: 58ch;
+      }
     </style>
   </head>
   <body>
@@ -540,11 +562,6 @@
         } catch {
           return fallback;
         }
-      }
-      function saveData(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch {}
       }
 
       const exhibits = [
@@ -621,13 +638,335 @@
           "https://www.lego.com/en-us/aboutus/news/2019/september/rebuild-the-world",
         ],
       ];
+      exhibits.push(
+        ...[
+          [
+            "De Beers",
+            1947,
+            "A Diamond Is Forever",
+            "Identity",
+            "#f4bc98",
+            "#71272d",
+            "Frances Gerety tied a stone to the duration of a marriage.",
+            "A buyer cannot show permanence at the counter. A durable object lets them make that promise visible.",
+            "Give a short-lived purchase a role in a family ritual.",
+            "https://en.wikipedia.org/wiki/De_Beers",
+            "The four-word line reads like an inscription. The final word stretches the purchase into the future.",
+            "A family keepsake takes the place of a commodity.",
+            "Forever",
+          ],
+          [
+            "Volkswagen",
+            1959,
+            "Think Small",
+            "Restraint",
+            "#cee2ef",
+            "#1b3762",
+            "DDB placed a tiny Beetle in a large expanse of empty page.",
+            "Drivers who value easy parking and lower running costs can feel left out of a race for bigger cars.",
+            "Give one supposed weakness a full page of space.",
+            "https://en.wikipedia.org/wiki/Think_Small",
+            "A compact sans-serif headline and a full stop mirror the small car. The space makes its scale the argument.",
+            "Smallness becomes a deliberate economic choice.",
+            "Small",
+          ],
+          [
+            "Avis",
+            1962,
+            "We Try Harder",
+            "Identity",
+            "#eee78a",
+            "#252d28",
+            "Avis made its second-place position part of its pitch for rental customers.",
+            "Renters care about who will help when the car is missing. A challenger has more to lose from poor service.",
+            "Turn a ranking into a verifiable service promise.",
+            "https://en.wikipedia.org/wiki/Avis_Car_Rental",
+            "A question in large type sets up an objection. Smaller copy earns the answer with service details.",
+            "The runner-up has an incentive to care.",
+            "Second",
+          ],
+          [
+            "Johnson campaign",
+            1964,
+            "Daisy",
+            "Restraint",
+            "#272022",
+            "#fab1a0",
+            "A child counting petals gives way to a countdown and a nuclear explosion in a US election spot.",
+            "A parent can picture a child more easily than a geopolitical risk. The emotional shortcut also invites scrutiny of the implied threat.",
+            "Replace a fear appeal with a factual case for the same action.",
+            "https://en.wikipedia.org/wiki/Daisy_(advertisement)",
+            "The count is spoken. Holding written identification until the end leaves the viewer to connect two sounds.",
+            "The candidate claims the role of protector through implication.",
+            "Count",
+          ],
+          [
+            "Coca-Cola",
+            1971,
+            "Hilltop",
+            "Participation",
+            "#6f3627",
+            "#f9de99",
+            "A group on a hillside sang together in a television commercial that became a pop song.",
+            "Joining a familiar chorus offers a low-stakes way to feel part of something larger.",
+            "Give a product a social ritual people can repeat.",
+            "https://en.wikipedia.org/wiki/I%27d_Like_to_Teach_the_World_to_Sing_(In_Perfect_Harmony)",
+            "The chorus carries the hook before the brand script signs off. Repetition makes a line travel without the logo.",
+            "A shared drink stands for a shared interval of peace.",
+            "Chorus",
+          ],
+          [
+            "Apple",
+            1984,
+            "1984",
+            "Identity",
+            "#ddd7ec",
+            "#512781",
+            "A runner smashes a giant screen in the Macintosh launch commercial.",
+            "People wary of institutional computing may want a machine that feels like personal agency.",
+            "Write a closing line that changes the meaning of an opening image.",
+            "https://en.wikipedia.org/wiki/1984_(advertisement)",
+            "Uniform screen lettering belongs to authority. The closing text reinterprets the action as a launch announcement.",
+            "Personal computing becomes an act of independence.",
+            "Break",
+          ],
+          [
+            "Wendy’s",
+            1984,
+            "Where’s the Beef?",
+            "Action",
+            "#e24a30",
+            "#fff2ce",
+            "Three customers inspect a large bun and find a tiny patty in a competitor parody.",
+            "Buyers suspect packaging can hide a poor deal. A question gives them a quick test.",
+            "Write a customer question that exposes a misleading metric.",
+            "https://en.wikipedia.org/wiki/Where%27s_the_beef%3F",
+            "Stress falls on the last word. Short question copy can live on a sign after the spoken joke fades.",
+            "Portion size is evidence of value.",
+            "Proof",
+          ],
+          [
+            "Coca-Cola",
+            1985,
+            "New Coke",
+            "Missteps",
+            "#b6d5bd",
+            "#1a4035",
+            "After replacing its flagship formula, Coca-Cola brought back the original within months.",
+            "People could prefer a sip in a test and still resent losing the product they served at home.",
+            "Design a test that measures loss as well as preference.",
+            "https://en.wikipedia.org/wiki/New_Coke",
+            "Putting New next to a familiar script signals replacement. Classic later gave loyal buyers a clear route back.",
+            "A better taste claim overlooked continuity. Test the removal of the old option before replacing it.",
+            "Return",
+          ],
+          [
+            "Pepsi",
+            1992,
+            "Number Fever",
+            "Missteps",
+            "#f4bc98",
+            "#71272d",
+            "A Philippine promotion printed the announced winning number on far more caps than intended, triggering disputes.",
+            "People treat the large number as the promise. A separate validation code is easy to overlook.",
+            "Write an eligibility rule a shopper can verify in the aisle.",
+            "https://en.wikipedia.org/wiki/Pepsi_Number_Fever",
+            "Three prominent digits dominate the cap. Smaller conditions cannot carry the full burden of explaining eligibility.",
+            "A chance to win became a trust problem. Audit every printed code against the payout file.",
+            "349",
+          ],
+          [
+            "Hoover",
+            1992,
+            "Free flights",
+            "Missteps",
+            "#cee2ef",
+            "#1b3762",
+            "A UK promotion offered flights with qualifying purchases. Demand overwhelmed the offer and led to legal claims.",
+            "If the reward is worth more than the appliance, people will buy for the flight alone.",
+            "Calculate a safe reward if every buyer claims it.",
+            "https://en.wikipedia.org/wiki/Hoover_free_flights_promotion",
+            "Free flights fits a headline. Redemption steps need far more room, revealing a gap between promise and process.",
+            "The gift eclipsed the product. Cost the offer at full redemption before launch.",
+            "Away",
+          ],
+          [
+            "California Milk Processor Board",
+            1993,
+            "Got Milk?",
+            "Action",
+            "#eee78a",
+            "#252d28",
+            "A radio quiz contestant with a mouthful of peanut butter cannot get his answer out in the launch spot.",
+            "Milk can be most noticeable when a favorite food needs it and the carton is empty.",
+            "Describe the minute when running out hurts.",
+            "https://en.wikipedia.org/wiki/Got_Milk%3F",
+            "Heavy, tightly spaced lowercase letters compress the question into a quick glance at the fridge.",
+            "The missing companion makes an ordinary staple urgent.",
+            "Missing",
+          ],
+          [
+            "Apple",
+            1997,
+            "Think Different",
+            "Identity",
+            "#272022",
+            "#fab1a0",
+            "Black-and-white portraits associated Apple with unconventional thinkers.",
+            "A creative professional can signal affiliation through a choice of tools.",
+            "Describe a community without naming the equipment it uses.",
+            "https://en.wikipedia.org/wiki/Think_different",
+            "A small line of serif type yields space to a recognizable face. The unusual grammar rewards a second look.",
+            "A computer choice doubles as a declaration of creative intent.",
+            "Different",
+          ],
+          [
+            "Budweiser",
+            1999,
+            "Whassup?",
+            "Participation",
+            "#6f3627",
+            "#f9de99",
+            "Friends pass an exaggerated greeting along a chain of calls.",
+            "An inside joke signals membership even when the conversation carries little news.",
+            "Invent a call and response that works without a product name.",
+            "https://en.wikipedia.org/wiki/Whassup%3F",
+            "Repeated letters in the written greeting serve as a score for its drawn-out delivery.",
+            "The drink sits inside a friendship ritual.",
+            "Hello",
+          ],
+          [
+            "Dove",
+            2004,
+            "Campaign for Real Beauty",
+            "Identity",
+            "#ddd7ec",
+            "#512781",
+            "Early outdoor ads paired portraits with two competing descriptions and invited votes.",
+            "People recognize the gap between everyday appearances and the narrow range of faces in advertising.",
+            "Replace a binary question with a more open invitation.",
+            "https://en.wikipedia.org/wiki/Dove_Campaign_for_Real_Beauty",
+            "Two labels at equal size turn a billboard into a ballot. The forced choice also limits how a person can be described.",
+            "The brand opens a discussion about who defines beauty.",
+            "Real",
+          ],
+          [
+            "Alex Tew",
+            2005,
+            "The Million Dollar Homepage",
+            "Participation",
+            "#e24a30",
+            "#fff2ce",
+            "A student sold space on a million-pixel grid to advertisers.",
+            "Early buyers could own a visible part of a public experiment and watch the space fill up.",
+            "Make a campaign goal visible one contribution at a time.",
+            "https://en.wikipedia.org/wiki/The_Million_Dollar_Homepage",
+            "Tiny competing wordmarks make the full grid hard to read. The plain numeric title explains why the clutter matters.",
+            "Finite shared space turns advertising into a collective event.",
+            "Pixels",
+          ],
+          [
+            "Old Spice",
+            2010,
+            "The Man Your Man Could Smell Like",
+            "Identity",
+            "#b6d5bd",
+            "#1a4035",
+            "A spokesperson addresses the viewer as the setting shifts from bathroom to boat to horse.",
+            "The shopper and the person using the wash may be different people. The joke includes both.",
+            "Pitch a product to the person who buys it for someone else.",
+            "https://en.wikipedia.org/wiki/The_Man_Your_Man_Could_Smell_Like",
+            "A long spoken headline repeats man and your. Brief pack lettering anchors the rapid scene changes.",
+            "A routine purchase becomes a playful recommendation.",
+            "Switch",
+          ],
+          [
+            "Metro Trains Melbourne",
+            2012,
+            "Dumb Ways to Die",
+            "Action",
+            "#f4bc98",
+            "#71272d",
+            "Animated mishaps and a catchy refrain precede a rail safety message.",
+            "Commuters tune out familiar warnings but may pass along a joke.",
+            "Lead with a surprising example and end with one precise precaution.",
+            "https://en.wikipedia.org/wiki/Dumb_Ways_to_Die",
+            "Rounded lettering and a blunt title set a comic tone. The final safety instruction changes how the list reads.",
+            "Entertainment earns a hearing for a public safety request.",
+            "Careful",
+          ],
+          [
+            "ALS community",
+            2014,
+            "Ice Bucket Challenge",
+            "Participation",
+            "#cee2ef",
+            "#1b3762",
+            "Participants filmed a cold-water challenge, named others and raised funds for ALS research.",
+            "A public nomination gives someone a personal reason to act today.",
+            "Design a voluntary handoff with a private way to participate.",
+            "https://en.wikipedia.org/wiki/Ice_Bucket_Challenge",
+            "A compact hashtag connects scattered videos. Spoken names carry the invitation from person to person.",
+            "A fundraising appeal travels through visible peer commitments.",
+            "Pass",
+          ],
+          [
+            "State Street Global Advisors",
+            2017,
+            "Fearless Girl",
+            "Action",
+            "#eee78a",
+            "#252d28",
+            "A sculpture of a girl facing the Wall Street bull drew attention to board diversity.",
+            "An abstract governance issue becomes easier to discuss when a familiar landmark gets a new counterpart.",
+            "Turn an invisible imbalance into a spatial comparison.",
+            "https://en.wikipedia.org/wiki/Fearless_Girl",
+            "The short title names an attitude. The plaque supplies institutional context after the visual confrontation.",
+            "An investment firm links board representation to stewardship. Check the claim against voting records.",
+            "Stand",
+          ],
+        ],
+      );
+      const notesOnDesign = [
+        [
+          "Three short words read in a single breath. The final stop closes off hesitation.",
+          "A sports brand makes the first step available to beginners.",
+        ],
+        [
+          "A personal name takes the usual place of the brand script. The label speaks to one person.",
+          "An everyday drink becomes a small gift.",
+        ],
+        [
+          "An imperative headline sits above the object it asks readers to leave behind. The long copy gives reasons to pause.",
+          "The seller stakes its credibility on product life.",
+        ],
+        [
+          "Oversized numbers and second-person captions let a listener claim a statistic as a personal story.",
+          "Streaming becomes a record of identity.",
+        ],
+        [
+          "A short attribution functions like a gallery credit. The photograph carries the technical claim.",
+          "A camera earns trust through work people can inspect.",
+        ],
+        [
+          "The verb comes first. The expansive noun makes a small physical action feel consequential.",
+          "A toy system becomes a way to revise a familiar idea.",
+        ],
+      ];
+      function timeline() {
+        return exhibits
+          .map((_, i) => i)
+          .sort((a, b) => exhibits[a][1] - exhibits[b][1]);
+      }
+      let era = 0;
       const key = "museum-notes-1";
       let notes = loadData(key, {}),
         filter = "All",
         active = 0;
       function art(i) {
         const [, , , , bg, ink] = exhibits[i];
-        const repeat = (n, fn) => Array.from({ length: n }, (_, j) => fn(j)).join("");
+        const repeat = (n, fn) =>
+          Array.from({ length: n }, (_, j) => fn(j)).join("");
         const forms = [
           repeat(
             13,
@@ -672,16 +1011,92 @@
           '<rect x="32" y="66" width="356" height="250" fill="#8bbbdc"/>',
           '<rect x="32" y="32" width="356" height="356" fill="#ffc032"/>',
         ];
+        if (i >= 6) {
+          const disc = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+          const ring = (x, y, r, w = 9) =>
+            `<circle cx="${x}" cy="${y}" r="${r}" stroke="currentColor" stroke-width="${w}" fill="none"/>`;
+          const row = (n, angle, fn) =>
+            repeat(
+              n,
+              (j) => `<g transform="rotate(${angle * j} 210 212)">${fn(j)}</g>`,
+            );
+          forms[i] = [
+            '<path d="M44 169L126 92H294L376 169L210 358Z"/><path fill="none" stroke="' +
+              bg +
+              '" stroke-width="6" d="M44 169H376M126 92L210 358L294 92M152 169L210 92L268 169"/>',
+            '<path d="M161 273Q210 181 250 273L269 286H145Z"/>' +
+              disc(176, 292, 13) +
+              disc(240, 292, 13),
+            repeat(
+              2,
+              (j) =>
+                `<path transform="translate(${j * 166} ${65 - j * 65})" d="M40 276L135 86H192L97 276Z"/>`,
+            ),
+            row(12, 30, () => '<ellipse cx="210" cy="110" rx="19" ry="65"/>') +
+              ring(210, 212, 30),
+            repeat(
+              9,
+              (j) =>
+                disc(22 + j * 47, 180 + Math.sin(j * 0.8) * 47, 19) +
+                `<rect x="${6 + j * 47}" y="${210 + Math.sin(j * 0.8) * 47}" width="32" height="170"/>`,
+            ),
+            repeat(
+              12,
+              (j) => `<rect x="${j * 36}" y="80" width="23" height="273"/>`,
+            ) +
+              `<path fill="${bg}" d="M140 80L250 173L170 215L300 340L215 212L304 167Z"/>`,
+            '<path d="M35 211C35 39 385 39 385 211ZM35 315H385V332H35Z"/>' +
+              disc(210, 262, 18),
+            ring(150, 210, 118, 25) + ring(275, 210, 118, 25),
+            repeat(
+              3,
+              (j) =>
+                ring(78 + 132 * j, 214, 61) +
+                `<text x="${78 + 132 * j}" y="239" text-anchor="middle" font-size="72">${"349"[j]}</text>`,
+            ),
+            '<path d="M22 290L370 67L230 357L189 236ZM189 236L370 67L153 224Z" fill-rule="evenodd"/>',
+            '<path d="M90 354V184L159 93H270L330 184V354Z"/>' +
+              `<circle fill="${bg}" cx="310" cy="245" r="85"/>`,
+            repeat(8, (j) => disc(46 + j * 47, j === 5 ? 135 : 268, 23)),
+            repeat(
+              17,
+              (j) =>
+                `<rect x="${j * 25}" y="${212 - 105 * Math.abs(Math.sin(j))}" width="14" height="${22 + 210 * Math.abs(Math.sin(j))}"/>`,
+            ),
+            ring(144, 215, 117, 16) + disc(280, 215, 117),
+            repeat(
+              70,
+              (j) =>
+                `<rect x="${10 + 40 * (j % 10)}" y="${72 + 40 * Math.floor(j / 10)}" width="36" height="36" opacity="${0.12 + ((j * 11) % 17) / 20}"/>`,
+            ),
+            row(8, 45, () => '<path d="M210 212L96 66L220 43Z"/>'),
+            repeat(
+              3,
+              (j) =>
+                disc(80 + j * 130, 223, 60) +
+                `<g fill="${bg}">${disc(57 + j * 130, 215, 7)}${disc(103 + j * 130, 215, 7)}</g>`,
+            ),
+            '<path d="M125 64L311 128L234 238L114 196Z"/>' +
+              repeat(7, (j) =>
+                disc(76 + j * 41, 285 + 42 * Math.sin(j * 2), 13),
+              ),
+            '<path d="M0 352L348 70V352Z"/>' +
+              disc(375, 233, 16) +
+              '<path d="M375 247L402 310H348Z"/>',
+          ][i - 6];
+          accents[i] = "";
+          heads[i] = exhibits[i][12];
+        }
         return `<svg class="print" viewBox="0 0 420 548" aria-hidden="true" style="background:${bg};color:${ink}" fill="currentColor">
  <defs><pattern id="grain${i}" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#191411" opacity=".21"/></pattern><clipPath id="window${i}"><rect width="420" height="394"/></clipPath></defs>
  <g transform="translate(0 91)" clip-path="url(#window${i})">${accents[i]}${forms[i]}</g>
  <text x="16" y="104" textLength="383" lengthAdjust="spacingAndGlyphs" font-family="${i % 2 ? "Georgia,serif" : "Arial,sans-serif"}" font-style="${i % 2 ? "italic" : "normal"}" font-weight="bold" letter-spacing="-6" font-size="117">${heads[i]}</text>
  <path d="M21 492H399" stroke="currentColor" stroke-width="1.6"/>
- <text x="21" y="525" font-size="16" font-weight="bold" letter-spacing="1">MM / 0${i + 1}</text><text x="398" y="525" text-anchor="end" font-size="16" letter-spacing="1">${exhibits[i][3].toUpperCase()}</text><rect width="420" height="548" fill="url(#grain${i})"/></svg>`;
+ <text x="21" y="525" font-size="16" font-weight="bold" letter-spacing="1">MM / ${String(i + 1).padStart(2, "0")}</text><text x="398" y="525" text-anchor="end" font-size="16" letter-spacing="1">${exhibits[i][3].toUpperCase()}</text><rect width="420" height="548" fill="url(#grain${i})"/></svg>`;
       }
       let indexMode = false;
       function nav() {
-        return `<nav><button class="mark" onclick="search='';gallery('All')" aria-label="Marketing Museum home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"/></svg></button><button class="compare" onclick="compare()">Compare two ↗</button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
+        return `<nav><button class="mark" onclick="era=0;search='';gallery('All')" aria-label="Marketing Museum home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"/></svg></button><button class="compare" onclick="compare()">Compare two ↗</button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
       }
       let search = "",
         reverse = false;
@@ -689,7 +1104,13 @@
         const content = exhibits
           .flatMap(([brand, year, title, , , , , , prompt, url], i) =>
             notes[i]?.saved
-              ? [brand + " · " + year + " · " + title, prompt, notes[i].text || "", url, ""]
+              ? [
+                  brand + " · " + year + " · " + title,
+                  prompt,
+                  notes[i].text || "",
+                  url,
+                  "",
+                ]
               : [],
           )
           .join("\n\n");
@@ -699,11 +1120,14 @@
         a.click();
       }
       function matches(i) {
-        return exhibits[i]
-          .slice(0, 4)
-          .join(" ")
-          .toLowerCase()
-          .includes(search.trim().toLowerCase());
+        return (
+          (!era || Math.floor(exhibits[i][1] / 10) * 10 === era) &&
+          exhibits[i]
+            .slice(0, 4)
+            .join(" ")
+            .toLowerCase()
+            .includes(search.trim().toLowerCase())
+        );
       }
       function narrow(value) {
         search = value;
@@ -732,57 +1156,78 @@
           right.value = String((Number(left.value) + 1) % exhibits.length);
         for (let k = 0; k < 2; k++) {
           const i = Number(document.querySelector("#choice" + k).value);
-          const [brand, year, title, theme, , , , reading, prompt] = exhibits[i];
+          const [brand, year, title, theme, , , , reading, prompt] =
+            exhibits[i];
           document.querySelector("#study" + k).innerHTML =
             `${art(i)}<div class="meta">${brand} / ${theme}</div><h2>${title}</h2><p>${reading}</p><p><b>Try it</b><br>${prompt}</p><button class="next" onclick="openCase(${i})">Write a draft ↗</button>`;
         }
       }
       function gallery(f) {
-        if (f !== filter) search = "";
+        if (f !== filter) {
+          search = "";
+          era = 0;
+        }
 
         filter = f;
-        const list = exhibits
-          .map((x, i) => i)
-          .filter((i) => f === "All" || exhibits[i][3] === f || (f === "Saved" && notes[i]?.saved));
+        const list = timeline().filter(
+          (i) =>
+            f === "All" ||
+            exhibits[i][3] === f ||
+            (f === "Saved" && notes[i]?.saved),
+        );
         if (reverse) list.reverse();
         show(
           nav() +
             `<main class="enter"><section class="intro"><h1>${f === "Saved" ? "Notebook" : "Marketing Museum"}</h1>
- <p>${f === "Saved" ? "Drafts saved in this browser." : "Six campaigns, 1988–2019. Explore the idea behind each one and try it in your own words."}</p></section>
- <div class="filters"><select aria-label="Collection" onchange="gallery(this.value)">${["All", "Action", "Identity", "Restraint", "Participation", "Saved"].map((t) => `<option value="${t}" ${t === f ? "selected" : ""}>${t === "All" ? "All campaigns" : t}</option>`).join("")}</select>
+ <p>${f === "Saved" ? "Drafts saved in this browser." : "25 campaigns, 1947–2019. Explore the idea behind each one and try it in your own words."}</p></section>
+ <div class="filters"><select aria-label="Collection" onchange="gallery(this.value)">${["All", "Action", "Identity", "Restraint", "Participation", "Missteps", "Saved"].map((t) => `<option value="${t}" ${t === f ? "selected" : ""}>${t === "All" ? "All campaigns" : t}</option>`).join("")}</select>
  <input type="search" aria-label="Search collection" placeholder="Search" oninput="narrow(this.value)">
  <button onclick="reverse=!reverse;gallery(filter)">${reverse ? "Newest ↓" : "Oldest ↑"}</button>
  <button class="view" onclick="indexMode=!indexMode;gallery(filter)">${indexMode ? "Posters" : "Index"}</button>
  ${f === "Saved" && list.length ? '<button onclick="downloadNotes()">Export notes ↓</button>' : ""}</div>
+ <div class="eras" aria-label="Timeline">${[
+   0,
+   ...new Set(
+     timeline()
+       .filter((i) => list.includes(i))
+       .map((i) => Math.floor(exhibits[i][1] / 10) * 10),
+   ),
+ ]
+   .map(
+     (y) =>
+       `<button aria-pressed="${era === y}" onclick="era=${y};gallery(filter)">${y ? y + "s" : "All years"}</button>`,
+   )
+   .join("")}</div>
  <p id="empty" hidden>${list.length ? "No matches. Try another title or year." : "Save a study or start writing to add it here."}</p>
  <section class="gallery ${indexMode ? "index" : ""}">${list.map((i) => `<button class="item" data-index="${i}" onclick="openCase(${i})">${art(i)}<div class="meta">${exhibits[i][0]} &nbsp; / &nbsp; ${exhibits[i][1]} <span>${notes[i]?.saved ? "Saved" : "↗"}</span></div><h2>${exhibits[i][2]}</h2></button>`).join("")}</section>
- <footer>Independent studies · Original interpretive posters · 1988–2019</footer></main>`,
+ <footer>Independent studies · Original interpretive posters · 1947–2019</footer></main>`,
         );
         document.querySelector("input").value = search;
         narrow(search);
       }
       function openCase(i) {
-        const path = exhibits
-          .map((_, j) => j)
-          .filter(
-            (j) =>
-              matches(j) &&
-              (filter === "All" ||
-                exhibits[j][3] === filter ||
-                (filter === "Saved" && notes[j]?.saved)),
-          );
+        const path = timeline().filter(
+          (j) =>
+            matches(j) &&
+            (filter === "All" ||
+              exhibits[j][3] === filter ||
+              (filter === "Saved" && notes[j]?.saved)),
+        );
         if (reverse) path.reverse();
         const nextId = path[(path.indexOf(i) + 1) % path.length];
 
         active = i;
-        const [name, year, title, theme, , , fact, reading, exercise, url] = exhibits[i];
+        const [name, year, title, theme, , , fact, reading, exercise, url] =
+          exhibits[i];
         show(
           nav() +
-            `<main class="enter"><section class="exhibit"><div class="poster">${art(i)}<div class="caption">Study 0${i + 1} / 06 · Interpretive poster</div></div>
+            `<main class="enter"><section class="exhibit"><div class="poster">${art(i)}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
  <article><button onclick="gallery(filter)">← Back to collection</button>
  <div class="meta">${name} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div><h1>${title}</h1>
- <p>${fact}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Source · ${name} ↗</a>
- <h3>Why it works</h3><p>${reading}</p>
+ <p>${fact}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Source · ${i < 6 ? name : "Wikipedia / " + decodeURIComponent(url.split("/").pop()).replaceAll("_", " ")} ↗</a>
+ <h3>Customer insight</h3><p>${reading}</p>
+ <h3>Typography &amp; message</h3><p>${exhibits[i][10] ?? notesOnDesign[i][0]}</p>
+ <h3>${theme === "Missteps" ? "Positioning &amp; lesson" : "Positioning"}</h3><p>${exhibits[i][11] ?? notesOnDesign[i][1]}</p>
  <div class="exercise"><h3>Your turn</h3><label for="draft">${exercise}</label><textarea id="draft" placeholder="Write a first draft…" maxlength="3000"></textarea>
  <button id="save" onclick="saveNote()">Save to notebook</button><small id="status" role="status"></small></div>
  ${path.length > 1 ? `<button class="next" onclick="openCase(${nextId})">Next · ${exhibits[nextId][0]} →</button>` : '<button class="next" onclick="gallery(filter)">Return to collection →</button>'}</article></section></main>`,
@@ -792,7 +1237,8 @@
           notes[i] = { text: e.target.value, saved: true };
           persist();
         };
-        if (notes[i]?.saved) document.querySelector("#save").textContent = "Remove from notebook";
+        if (notes[i]?.saved)
+          document.querySelector("#save").textContent = "Remove from notebook";
       }
       function persist() {
         const status = document.querySelector("#status");
@@ -803,6 +1249,7 @@
               " words · Saved locally"
             : "Removed";
         } catch {
+          console.error(JSON.stringify({version:"2.0.0",operation:"save",code:"STORAGE_UNAVAILABLE"}));
           status.textContent = "Session only";
         }
         document.querySelector("#save").textContent = notes[active]?.saved
@@ -816,7 +1263,11 @@
           if (!confirm("Remove this case and its draft?")) return;
           delete notes[i];
           document.querySelector("#draft").value = "";
-        } else notes[i] = { text: document.querySelector("#draft").value, saved: true };
+        } else
+          notes[i] = {
+            text: document.querySelector("#draft").value,
+            saved: true,
+          };
         persist();
       }
       gallery("All");
