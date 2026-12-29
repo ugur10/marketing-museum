@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f8f7f2" />
+    <meta name="theme-color" content="#f6f3ea" />
     <title>Marketing Museum</title>
+    <link rel="stylesheet" href="type.css">
     <style>
       * {
         box-sizing: border-box;
@@ -133,411 +134,97 @@
           padding-bottom: 35px;
         }
       }
-      body {
-        background: #f8f7f2;
-        color: #191914;
+      body {background:#f6f3ea;color:#171714;font:500 16px/1.5 Archivo,sans-serif}
+      nav,main {width:min(91%,1440px)}
+      nav {height:78px;gap:3vw;font-size:15px}
+      button:hover,a:hover{color:#ad260a}
+      .mark{width:50px;margin-right:auto}
+      .mark:hover{transform:rotate(-5deg)}
+      .intro {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#ff5431;padding:3.3% 4%;overflow:hidden}
+      .intro h1{font-size:min(8.85vw,140px);font-weight:810;line-height:.8;letter-spacing:-.062em;margin:8% 0 9% -.055em}
+      .intro h1 i{display:block;font:italic 400 1.16em/.8 "Instrument Serif",Georgia,serif;letter-spacing:-.058em;padding-left:.33em}
+      .intro p{font-size:clamp(16px,1.4vw,23px);letter-spacing:-.026em;line-height:1.27}
+      .edition, .meta,.caption,footer{font:600 12px/1.4 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.07em}
+      .edition {display:flex;align-items:center;gap:1.6em}
+      .edition span:before{content:"";width:.82em;height:.82em;margin-right:.45em;display:inline-block;border-radius:50%;background:#171714}
+      .highlights{position:relative;aspect-ratio:1.48}
+      .highlights button{position:absolute;width:43%;left:32%;top:7%;transform:rotate(4deg);box-shadow:0 2px 1px #2e170c47,0 13px 26px #36100266;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+      .highlights button:first-child{left:10%;transform:rotate(-15deg)}
+      .highlights button:nth-child(2){left:53%;transform:rotate(16deg)}
+      .highlights button:is(:focus-visible,:hover){z-index:1;transform:translateY(-4%) rotate(-3deg) scale(1.06)}
+      .tools,.filters,.eras {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .tools{justify-content:space-between;padding:38px 0 20px;border-bottom:1px solid}
+      .tools h2{font-size:clamp(36px,3.7vw,62px);letter-spacing:-.066em;font-weight:650}
+      sup{font:500 .36em Archivo;vertical-align:top;display:inline-block;margin-top:.24em;letter-spacing:-.04em;color:#b72c11}
+      .filters select,input,.filters button,nav button:last-child,.next,.exercise button,.pair select{padding:0 1.1em;height:43px;background:transparent;border:1px solid #242420;border-radius:24px;font-size:15px}
+      .filters select,.next,.exercise button,.pair select{background:#171714;color:#fff;cursor:pointer}
+      .filters input{max-width:190px;background:#eae7de;border-color:transparent}
+      .filters button:hover,nav button:last-child:hover,.next:hover,.exercise button:hover{background:#ff5431;color:#171714}
+      .eras{justify-content:space-between;gap:2px;padding:10px 0 19px}
+      .eras button{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+      .eras button:before{content:"";width:7px;height:7px;border-radius:50%;background:#c9c5b9}
+      .eras button[aria-pressed=true]:before,.eras button:hover:before{background:#ff5431}
+      .eras button[aria-pressed=true]{font-weight:780}
+      .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:46px 2%}
+      .item{display:flex;flex-direction:column;text-align:left;min-width:0}
+      .item svg{transition:transform .25s ease-out,box-shadow .25s}
+      .item:is(:focus-visible,:hover) svg{transform:rotate(-2deg) translateY(-4px);box-shadow:0 12px 17px #372e202b}
+      .item h2,.pair h2{font-size:clamp(23px,2vw,34px);font-weight:630}
+      .meta{width:100%;margin:19px 0 7px}
+      .meta span{float:right}
+      .index{display:block}
+      .index .item{width:100%;flex-direction:row;align-items:center;border-top:1px solid #b8b5ac;padding:13px 0;gap:4%}
+      .index .item svg{width:60px}
+      .index .meta{width:25%;margin:0}
+      .index .meta span{display:none}
+      footer{border-top:1px solid;margin-top:6%;padding-top:15px}
+      .exhibit,.pair{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding-top:3%;border-top:1px solid}
+      .poster{position:sticky;top:24px;align-self:start;text-align:center}
+      .poster svg{max-width:min(100%,62vh);margin:auto;box-shadow:0 16px 34px #30281729}
+      .caption{margin-top:24px}
+      h1{font-size:clamp(50px,5vw,90px);line-height:.96;letter-spacing:-.066em;margin-bottom:25px}
+      article .meta{color:#ad260a}
+      article,.pair p{font-size:18px;line-height:1.55;letter-spacing:-.013em}
+      article a{display:inline-block;color:inherit;font-size:14px;margin-top:8px}
+      h3{margin:28px 0 8px;font-size:25px}
+      .exercise{padding:6%;margin:35px 0;background:#e9e5da}
+      .exercise h3{margin-top:0}
+      textarea{display:block;width:100%;height:135px;background:#f9f7ef;margin:16px 0;padding:14px;border:1px solid}
+      #status{display:block;margin-top:10px}
+      .back{margin:10px 0 20px}
+      .pair{margin-top:28px;gap:5%}
+      .pair select{width:100%;margin-bottom:24px}
+      .pair>div{min-width:0}
+      .pair p{margin:18px 0}
+      .pair svg{max-height:49vh;width:auto;max-width:100%;margin:auto}
+      @media(max-width:960px){
+        .tools{padding-top:25px}
+        .gallery{grid-template-columns:repeat(3,1fr)}
+        .edition{font-size:10px}
+        .eras button{font-size:14px}
+        .intro p{font-size:15px}
       }
-      nav,
-      main {
-        width: min(1280px, 92%);
-      }
-      nav {
-        justify-content: flex-start;
-        gap: 28px;
-        border-bottom: 1.5px solid;
-        height: 68px;
-        font-weight: 500;
-        font-size: 15px;
-      }
-      .mark {
-        margin-right: auto;
-        width: 43px;
-      }
-      .mark svg {
-        fill: #df3b1b;
-      }
-      .compare {
-        color: #ac2e19;
-      }
-      nav button:hover,
-      .filters button:hover,
-      .next:hover {
-        color: #b43315;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-      .intro {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 30px;
-        padding: 38px 0 33px;
-      }
-      h1 {
-        font-size: clamp(49px, 7.15vw, 104px);
-        letter-spacing: -0.08em;
-        line-height: 0.98;
-      }
-      .intro p {
-        max-width: 285px;
-        margin: 0 0 3px;
-        font-size: 16px;
-        line-height: 1.36;
-      }
-      .filters {
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        border-block: 1px solid;
-        padding: 4px 0;
-        font-size: 15px;
-        margin-bottom: 28px;
-        flex-wrap: wrap;
-      }
-      .filters select,
-      .filters input,
-      .pair select {
-        border: none;
-        background: none;
-        min-height: 42px;
-        border-radius: 0;
-      }
-      .filters select {
-        font-weight: bold;
-        cursor: pointer;
-      }
-      .filters input {
-        margin-left: auto;
-        width: 180px;
-        border-left: 1px solid #a7a79f;
-        padding: 0 12px;
-        min-height: 26px;
-      }
-      .view {
-        font-weight: bold;
-      }
-      .gallery {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 50px 26px;
-      }
-      .item {
-        align-self: start;
-        text-align: left;
-      }
-      .item svg {
-        transition:
-          transform 0.45s cubic-bezier(0.2, 0.76, 0.24, 1),
-          box-shadow 0.4s;
-        box-shadow: 0 3px 5px #19181714;
-      }
-      .item:hover svg {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px #22150922;
-      }
-      .item:hover h2 {
-        color: #ad3118;
-      }
-      .meta,
-      .caption,
-      footer {
-        font:
-          13px/1.45 "SFMono-Regular",
-          monospace;
-        margin: 16px 0 4px;
-      }
-      .meta span {
-        float: right;
-        color: #b93114;
-      }
-      h2,
-      article h1 {
-        font-family: Georgia, "Times New Roman", serif;
-        font-weight: 400;
-      }
-      h2 {
-        font-size: clamp(24px, 2.8vw, 43px);
-      }
-      footer {
-        margin: 65px 0 0;
-        border-top: 1px solid;
-        padding-top: 20px;
-      }
-      .index {
-        display: block;
-      }
-      .index .item:not([hidden]) {
-        display: grid;
-        grid-template-columns: 72px 2fr 1fr;
-        gap: 32px;
-        align-items: center;
-        width: 100%;
-        padding: 14px 0;
-        border-bottom: 1px solid #cbc6ba;
-      }
-      .index .meta {
-        grid-column: 3;
-        grid-row: 1;
-        margin: 0;
-      }
-      .index h2 {
-        grid-column: 2;
-        grid-row: 1;
-      }
-      .exhibit,
-      .pair {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7%;
-        padding: 40px 0;
-      }
-      .poster {
-        position: sticky;
-        top: 26px;
-        align-self: start;
-      }
-      .poster svg {
-        max-height: 79vh;
-      }
-      .caption {
-        text-align: center;
-      }
-      article {
-        max-width: 590px;
-      }
-      article h1 {
-        font-size: clamp(48px, 6.5vw, 94px);
-        letter-spacing: -0.06em;
-        margin: 12px 0 25px;
-      }
-      article .meta {
-        margin-top: 38px;
-        color: #a53417;
-      }
-      article p,
-      .pair p,
-      .exercise,
-      main > p {
-        font-size: clamp(17px, 1.45vw, 21px);
-        line-height: 1.5;
-        margin: 14px 0;
-      }
-      h3 {
-        font-size: 25px;
-        margin-top: 34px;
-      }
-      article a {
-        color: #a53417;
-        text-underline-offset: 4px;
-      }
-      .exercise {
-        padding: 28px;
-        background: #efece3;
-        margin: 32px 0 18px;
-      }
-      .exercise h3 {
-        margin: 0 0 12px;
-      }
-      textarea {
-        display: block;
-        width: 100%;
-        padding: 14px;
-        margin: 20px 0;
-        min-height: 150px;
-        resize: vertical;
-        background: #fffef9;
-        border: 1px solid #d6d1c5;
-      }
-      .exercise button {
-        font-size: 15px;
-        padding: 12px 22px;
-        background: #171712;
-        color: white;
-      }
-      #status {
-        display: block;
-        margin-top: 10px;
-        font-size: 11px;
-      }
-      .next {
-        font-weight: bold;
-      }
-      .back {
-        margin: 18px 0;
-      }
-      .pair {
-        padding: 8px 0;
-        gap: 4%;
-      }
-      .pair select {
-        width: 100%;
-        border-block: 1px solid;
-        margin-bottom: 20px;
-        font-size: 19px;
-      }
-      .pair svg {
-        max-height: 43vh;
-      }
-      .pair p {
-        max-width: 48ch;
-      }
-      @media (max-width: 960px) {
-        .intro {
-          display: block;
-          padding: 24px 0;
-        }
-        .intro h1 {
-          font-size: 9vw;
-        }
-        .intro p {
-          max-width: 56ch;
-          margin-top: 15px;
-        }
-        .gallery {
-          gap: 32px 16px;
-        }
-        .filters {
-          gap: 16px;
-        }
-        .index .item:not([hidden]) {
-          grid-template-columns: 66px 1.4fr 1fr;
-          gap: 15px;
-        }
-      }
-      @media (max-width: 700px) {
-        nav {
-          height: 58px;
-          gap: 20px;
-          font-size: 14px;
-        }
-        .mark {
-          width: 34px;
-        }
-        .intro p {
-          font-size: 14px;
-          margin-top: 12px;
-        }
-        .intro h1 {
-          font-size: 9.7vw;
-        }
-        .intro {
-          padding: 22px 0 17px;
-        }
-        .filters {
-          font-size: 13px;
-          gap: 4px 12px;
-          margin-bottom: 18px;
-          padding: 0;
-        }
-        .filters select {
-          max-width: 32%;
-        }
-        .filters input {
-          width: 23%;
-          padding: 0 5px;
-          min-width: 0;
-        }
-        .gallery {
-          grid-template-columns: 1fr 1fr;
-          gap: 26px 12px;
-        }
-        .meta,
-        .caption,
-        footer {
-          font-size: 11px;
-          margin-top: 10px;
-        }
-        .item h2 {
-          font-size: 22px;
-        }
-        .exhibit {
-          display: block;
-          padding: 20px 0;
-        }
-        .poster {
-          position: static;
-        }
-        .poster svg {
-          max-height: 43vh;
-        }
-        .caption {
-          margin-bottom: 12px;
-        }
-        article .meta {
-          margin-top: 15px;
-        }
-        .exercise {
-          padding: 18px;
-        }
-        .index .item:not([hidden]) {
-          grid-template-columns: 54px 1fr;
-          gap: 3px 16px;
-        }
-        .index .meta {
-          grid-area: 1/2;
-          align-self: end;
-        }
-        .index h2 {
-          grid-area: 2/2;
-          align-self: start;
-        }
-        .index svg {
-          grid-row: 1/3;
-        }
-        .pair p,
-        .pair select,
-        .pair button {
-          font-size: 14px;
-        }
-        .pair h2 {
-          font-size: 22px;
-        }
-        .pair svg {
-          max-height: none;
-        }
-        .pair > * {
-          overflow-wrap: anywhere;
-        }
-        .pair .meta {
-          font-size: 10px;
-        }
-        main > h1 {
-          font-size: 48px;
-        }
-      }
-      @media (max-width: 370px) {
-        .filters {
-          font-size: 12px;
-          gap: 8px;
-        }
-        .meta {
-          font-size: 10px;
-        }
-        .item h2 {
-          font-size: 20px;
-        }
-      }
-      .eras {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin: 0 0 32px;
-      }
-      .eras button {
-        border: 1px solid #bcb9ac;
-        border-radius: 30px;
-        padding: 9px 15px;
-        font:
-          14px Georgia,
-          serif;
-      }
-      .eras button[aria-pressed="true"],
-      .eras button:hover {
-        background: #22201b;
-        color: #fff;
-      }
-      article p {
-        max-width: 58ch;
+      @media(max-width:720px){
+        nav{height:64px;font-size:14px}
+        .mark{width:40px}
+        .intro{display:block;padding:24px 6% 16px}
+        .intro h1{font-size:17vw;margin:24px 0}
+        .intro p{font-size:clamp(14px,4.25vw,20px)}
+        .highlights{width:90%;margin:9% auto 4%}
+        .filters{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
+        .filters input,.filters select{min-width:0;max-width:100%;width:100%;font-size:16px;padding:0 8px}
+        .eras{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+        .eras button{font-size:13px;gap:3px;justify-content:center}
+        .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+        .meta{font-size:10px;margin-top:12px}
+        .item h2{font-size:20px}
+        .index .item svg{width:40px}
+        .index .meta{flex-shrink:0;overflow-wrap:anywhere}
+        .pair,.exhibit{display:block}
+        .poster{position:static;margin:15px auto}
+        .poster svg{max-width:min(78%,40vh)}
+        .pair>div{margin:22px 0 50px}
+        .pair h2{font-size:32px}
       }
     </style>
   </head>
@@ -1096,7 +783,7 @@
       }
       let indexMode = false;
       function nav() {
-        return `<nav><button class="mark" onclick="era=0;search='';gallery('All')" aria-label="Marketing Museum home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"/></svg></button><button class="compare" onclick="compare()">Compare two ↗</button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
+        return `<nav><button class="mark" onclick="era=0;search='';gallery('All')" aria-label="Marketing Museum home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"/></svg></button><button class="compare" onclick="compare()">Compare two →</button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
       }
       let search = "",
         reverse = false;
@@ -1136,9 +823,12 @@
           el.hidden = !matches(+el.dataset.index);
           if (!el.hidden) count++;
         });
+        document.querySelector("#count").textContent = String(count).padStart(2,"0");
         document.querySelector("#empty").hidden = count > 0;
       }
       function compare() {
+        returnTop = 0;
+        returnTarget = null;
         const choices = exhibits
           .map((e, i) => `<option value="${i}">${e[0]} · ${e[1]}</option>`)
           .join("");
@@ -1159,10 +849,20 @@
           const [brand, year, title, theme, , , , reading, prompt] =
             exhibits[i];
           document.querySelector("#study" + k).innerHTML =
-            `${art(i)}<div class="meta">${brand} / ${theme}</div><h2>${title}</h2><p>${reading}</p><p><b>Try it</b><br>${prompt}</p><button class="next" onclick="openCase(${i})">Write a draft ↗</button>`;
+            `${art(i)}<div class="meta">${brand} / ${theme}</div><h2>${title}</h2><p>${reading}</p><p><b>Try it</b><br>${prompt}</p><button class="next" onclick="openCase(${i})">Write a draft →</button>`;
         }
       }
+      let returnTop = 0, returnTarget;
+      function back(){
+        gallery(filter);
+        if(returnTarget) document.querySelector(returnTarget)?.focus?.({preventScroll:true});
+        window.scrollTo(0,returnTop);
+      }
       function gallery(f) {
+        const atTools = document.querySelector("#collection")?.getBoundingClientRect?.().top;
+        const tools = ".filters select, .filters button, .eras button";
+        const control = Array.from(document.querySelectorAll(tools)).indexOf(document.activeElement);
+        const sameCollection = f===filter;
         if (f !== filter) {
           search = "";
           era = 0;
@@ -1178,14 +878,14 @@
         if (reverse) list.reverse();
         show(
           nav() +
-            `<main class="enter"><section class="intro"><h1>${f === "Saved" ? "Notebook" : "Marketing Museum"}</h1>
- <p>${f === "Saved" ? "Drafts saved in this browser." : "25 campaigns, 1947–2019. Explore the idea behind each one and try it in your own words."}</p></section>
- <div class="filters"><select aria-label="Collection" onchange="gallery(this.value)">${["All", "Action", "Identity", "Restraint", "Participation", "Missteps", "Saved"].map((t) => `<option value="${t}" ${t === f ? "selected" : ""}>${t === "All" ? "All campaigns" : t}</option>`).join("")}</select>
- <input type="search" aria-label="Search collection" placeholder="Search" oninput="narrow(this.value)">
+            `<main class="enter">${f==="Saved" ? '<section class="intro"><h1>Notebook</h1><p>Drafts saved in this browser.</p></section>' : `<section class="intro"><div><div class="edition"><span>Independent archive</span>1947 — 2019</div><h1>Marketing <i>Museum</i></h1><p>25 campaigns that changed how we buy. <br>Study the idea. Write your own version.</p></div>
+ <div class="highlights">${[5,0,3].map(i=>`<button aria-label="Open ${exhibits[i][0]} study" onclick="openCase(${i})">${art(i).replaceAll("grain"+i,"featured-grain"+i).replaceAll("window"+i,"featured-window"+i)}</button>`).join("")}</div></section>`}
+ <section id="collection"><div class="tools"><h2>${f==="Saved"?"Saved studies":"Collection"} <sup id="count"></sup></h2> <div class="filters"><select aria-label="Collection" onchange="gallery(this.value)">${["All", "Action", "Identity", "Restraint", "Participation", "Missteps", "Saved"].map((t) => `<option value="${t}" ${t === f ? "selected" : ""}>${t === "All" ? "All campaigns" : t}</option>`).join("")}</select>
+ <input type="search" aria-label="Search collection" placeholder="Search the archive" oninput="narrow(this.value)">
  <button onclick="reverse=!reverse;gallery(filter)">${reverse ? "Newest ↓" : "Oldest ↑"}</button>
  <button class="view" onclick="indexMode=!indexMode;gallery(filter)">${indexMode ? "Posters" : "Index"}</button>
  ${f === "Saved" && list.length ? '<button onclick="downloadNotes()">Export notes ↓</button>' : ""}</div>
- <div class="eras" aria-label="Timeline">${[
+ </div><div class="eras" aria-label="Timeline">${[
    0,
    ...new Set(
      timeline()
@@ -1199,13 +899,23 @@
    )
    .join("")}</div>
  <p id="empty" hidden>${list.length ? "No matches. Try another title or year." : "Save a study or start writing to add it here."}</p>
- <section class="gallery ${indexMode ? "index" : ""}">${list.map((i) => `<button class="item" data-index="${i}" onclick="openCase(${i})">${art(i)}<div class="meta">${exhibits[i][0]} &nbsp; / &nbsp; ${exhibits[i][1]} <span>${notes[i]?.saved ? "Saved" : "↗"}</span></div><h2>${exhibits[i][2]}</h2></button>`).join("")}</section>
- <footer>Independent studies · Original interpretive posters · 1947–2019</footer></main>`,
+ <section class="gallery ${indexMode ? "index" : ""}">${list.map((i) => `<button class="item" data-index="${i}" onclick="openCase(${i})">${art(i)}<div class="meta">${exhibits[i][0]} &nbsp; / &nbsp; ${exhibits[i][1]} <span>${notes[i]?.saved ? "Saved" : "→"}</span></div><h2>${exhibits[i][2]}</h2></button>`).join("")}</section>
+ </section><footer>Independent studies · Original interpretive posters · 1947–2019</footer></main>`,
         );
         document.querySelector("input").value = search;
         narrow(search);
+        if(control>=0){
+          const trigger = document.querySelectorAll(tools)[sameCollection ? control : 0];
+          trigger?.focus({preventScroll:true});
+          const pos = document.querySelector("#collection").getBoundingClientRect().top;
+          window.scrollTo(0,pos-atTools);
+        }
       }
       function openCase(i) {
+        if(document.querySelector("#collection")?.isConnected){
+          returnTop=window.scrollY;
+          returnTarget=document.activeElement?.closest(".highlights") ? `.highlights button[onclick="openCase(${i})"]` : `.item[data-index="${i}"]`;
+        }
         const path = timeline().filter(
           (j) =>
             matches(j) &&
@@ -1222,15 +932,15 @@
         show(
           nav() +
             `<main class="enter"><section class="exhibit"><div class="poster">${art(i)}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
- <article><button onclick="gallery(filter)">← Back to collection</button>
+ <article><button onclick="back()">← Back to collection</button>
  <div class="meta">${name} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div><h1>${title}</h1>
- <p>${fact}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Source · ${i < 6 ? name : "Wikipedia / " + decodeURIComponent(url.split("/").pop()).replaceAll("_", " ")} ↗</a>
+ <p>${fact}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Source · ${i < 6 ? name : "Wikipedia / " + decodeURIComponent(url.split("/").pop()).replaceAll("_", " ")} →</a>
  <h3>Customer insight</h3><p>${reading}</p>
  <h3>Typography &amp; message</h3><p>${exhibits[i][10] ?? notesOnDesign[i][0]}</p>
  <h3>${theme === "Missteps" ? "Positioning &amp; lesson" : "Positioning"}</h3><p>${exhibits[i][11] ?? notesOnDesign[i][1]}</p>
  <div class="exercise"><h3>Your turn</h3><label for="draft">${exercise}</label><textarea id="draft" placeholder="Write a first draft…" maxlength="3000"></textarea>
  <button id="save" onclick="saveNote()">Save to notebook</button><small id="status" role="status"></small></div>
- ${path.length > 1 ? `<button class="next" onclick="openCase(${nextId})">Next · ${exhibits[nextId][0]} →</button>` : '<button class="next" onclick="gallery(filter)">Return to collection →</button>'}</article></section></main>`,
+ ${path.length > 1 ? `<button class="next" onclick="openCase(${nextId})">Next · ${exhibits[nextId][0]} →</button>` : '<button class="next" onclick="back()">Return to collection →</button>'}</article></section></main>`,
         );
         document.querySelector("#draft").value = notes[i]?.text || "";
         document.querySelector("#draft").oninput = (e) => {

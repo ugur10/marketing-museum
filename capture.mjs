@@ -16,6 +16,7 @@ try {
     await page.route("https://preview.test/**", (route) =>
       route.fulfill({ contentType: "text/html; charset=utf-8", body: html }),
     );
+    await page.route("**/type.css", r=>r.fulfill({path:"type.css",contentType:"text/css"}));
     await page.goto("https://preview.test/marketing-museum/");
     const capture = async (name) => {
       assert.deepEqual(errors, []);
@@ -30,16 +31,21 @@ try {
       });
     };
     await page.locator("h1").waitFor();
+    await page.evaluate(()=>document.fonts.ready);
     await capture("home");
     if (width === 1440) {
+      await page.screenshot({path:"docs/overview.png"});
       for (let i = 0; i < 25; i++) {
         await page.locator(".item").nth(i).press("Enter");
         await page.getByText("Customer insight", { exact: true }).waitFor();
         await page
           .getByText("← Back to collection", { exact: true })
           .press("Enter");
+        assert.equal(await page.locator(".item").nth(i).evaluate(el => el===document.activeElement),true);
       }
     }
+    await page.locator(".eras button").last().press("Enter");
+    assert.ok(await page.locator(".eras button").last().evaluate(el=>el===document.activeElement));
     await page.getByText("Compare two", { exact: false }).click();
     await page.getByLabel("Study 1").selectOption("3");
     await page.getByText("Wrapped", { exact: true }).waitFor();
