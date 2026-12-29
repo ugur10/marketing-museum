@@ -109,3 +109,9 @@ assert.match(root.innerHTML,/Next · Nike/)
 assert.match(root.innerHTML,/Positioning &amp; lesson/)
 `,
 );
+check("Highlights are real exhibits, hidden in the notebook", `
+ gallery("All")
+ assert.match(root.innerHTML,/class="highlights"/)
+ gallery("Saved")
+ assert.doesNotMatch(root.innerHTML,/class="highlights"/)
+`)

@@ -1,14 +1,12 @@
 # Marketing Museum
 
-Explore 25 campaigns from 1947 to 2019 through original posters, close readings and short writing exercises.
+What did New Coke get wrong that Share a Coke got right?
 
-**[Visit the museum →](https://ugur10.github.io/marketing-museum/)** · [Full gallery](docs/home-1440.png) · [Mobile](docs/home-390.png)
+**[Explore the collection →](https://ugur10.github.io/marketing-museum/)**　 · 　[All 25 posters](docs/home-1440.png)　 · 　[Mobile](docs/home-390.png)
 
-[![Gallery of illustrated studies for De Beers, Volkswagen and Avis](docs/overview.png)](https://ugur10.github.io/marketing-museum/)
+[![Three exhibition posters above the campaign timeline](docs/overview.png)](https://ugur10.github.io/marketing-museum/)
 
-Open **Missteps** to see why New Coke backfired. Then compare it with **Share a Coke** and consider what customers valued about the original product.
-
-Your notebook stays in this browser. Export your drafts as plain text to keep a copy.
+Compare two of **25 illustrated studies** from 1947 to 2019. Read the original sources, try a writing prompt and keep drafts in a private browser notebook. Export them as text.
 
 <details>
 <summary>Run locally</summary>
