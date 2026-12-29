@@ -295,7 +295,12 @@ body:has(#printRoom[open]){overflow:hidden}
  #printRoom[open] .proofArt{animation:unfold .48s cubic-bezier(.23,.8,.19,1)}
  @keyframes unfold{from{translate:calc(5% * var(--turn,0)) 0;opacity:.1;scale:.96}}
 }
-    </style>
+    .to-press{font-weight:650;font-size:inherit;display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none;min-height:44px}
+.to-press span{font-size:19px}
+.to-press:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:470px){nav{gap:2.2vw;font-size:13px;width:94%}.mark{width:30px}nav button:last-child{padding:0 .6em}.to-press span{display:none}}
+@media(max-width:354px){nav{font-size:12px;gap:5px}}
+</style>
   </head>
   <body>
     <div id="app"></div>
@@ -852,7 +857,7 @@ body:has(#printRoom[open]){overflow:hidden}
       }
       let indexMode = false;
       function nav() {
-        return `<nav><button class="mark" onclick="era=0;search='';gallery('All')" aria-label="Marketing Museum home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"/></svg></button><button class="compare" onclick="compare()">Compare two →</button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
+        return `<nav><button class="mark" onclick="era=0;search='';gallery('All')" aria-label="Marketing Museum home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"/></svg></button><a class="to-press" href="press/index.html">Poster Press <span>↗︎</span></a><button class="compare" onclick="compare()">Compare two →</button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
       }
       let search = "",
         reverse = false;

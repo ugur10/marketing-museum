@@ -1,18 +1,22 @@
-# Marketing Museum
+# <img src="docs/mark.svg" width="34" height="34" align="center" alt="">  Marketing Museum
 
-What did New Coke get wrong that Share a Coke got right?
+Study 25 campaigns, then make a poster of your own.
 
-**[Explore the collection →](https://ugur10.github.io/marketing-museum/)** · [Poster index](docs/home-1440.png) · [Mobile](docs/home-390.png)
+**[Open Poster Press →](https://ugur10.github.io/marketing-museum/press/)** · [Explore the collection](https://ugur10.github.io/marketing-museum/)
 
-[![Switching the type layer off and zooming in on the Spotify Wrapped poster](docs/demo.gif)](https://ugur10.github.io/marketing-museum/)
-
-Step into the **print room** to separate type from illustration. Compare 25 campaigns from 1947 to 2019, read the sources and save your own copy in a private browser notebook.
+[![Turning an orbital print into a seascape, changing the type and trying a new palette in Poster Press](docs/demo.gif)](https://ugur10.github.io/marketing-museum/press/)
 
 <details>
-<summary>Run locally</summary>
+<summary>Usage and local setup</summary>
+
+Browse the gallery by era or theme. Each campaign includes sources, an original illustration and the customer insight behind it. In the [print room](docs/print-room.gif), separate the type from the art. Your notes stay in this browser.
+
+In Poster Press, drag the art or use the arrow keys. Export a 2160 px wide PNG before leaving. Designs are temporary.
+
+[Poster examples](docs/editions.jpg) · [Poster index](docs/home-1440.png) · [Mobile](docs/home-390.png)
 
 Open `index.html` in a browser. No installation required.
 
-Run `node --test` with Node.js 22+. To refresh the screenshots, install Playwright with `npm install --no-save --package-lock=false playwright@1.56.1`, then run `npx playwright install chromium` and `node capture.mjs`.
+Run `node --test` with Node.js 22+. To refresh the screenshots, install Playwright with `npm install --no-save --package-lock=false playwright@1.56.1`, then run `npx playwright install chromium` followed by `node capture.mjs` and `node press-check.mjs`.
 
 </details>

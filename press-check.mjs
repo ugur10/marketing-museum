@@ -1,0 +1,75 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({ offline: true, reducedMotion: "reduce" });
+  const errors = [],
+    logs = [];
+  page.on("pageerror", (e) => errors.push(e));
+  page.on("console", (m) => {
+    if (m.type() === "error") logs.push(m.text());
+  });
+  await page.goto(new URL("index.html", import.meta.url).href);
+  await page.click('a[href*="press/"]');
+  await page.evaluate(() => document.fonts.ready);
+  const design = () => page.evaluate(() => ({ ...d }));
+  const initial = await design();
+  assert.equal(initial.title, "Offbeat");
+  for (const width of [320, 390, 760, 780, 950, 1380]) {
+    await page.setViewportSize({ width, height: 740 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const box = await page.locator("#art").boundingBox();
+    assert(box.width >= 200 && box.y + box.height < 740);
+  }
+  await page.fill("#title", "Ú & Co. <studio> 1234567890123456789");
+  await page.click(".looks :nth-child(2)");
+  assert.equal((await design()).title.length, 32);
+  await page.click('[aria-label="Lake"]');
+  await page.click("#undo");
+  assert.equal((await design()).paper, 0);
+  await page.click("#redo");
+  assert.equal((await design()).paper, 3);
+  await page.focus("#art");
+  await page.keyboard.press("Shift+ArrowDown");
+  assert.equal((await design()).y, 5);
+  const art = await page.locator("#art").boundingBox();
+  await page.mouse.move(art.x + 90, art.y + 80);
+  await page.mouse.down();
+  await page.mouse.move(art.x + 200, art.y + 150);
+  await page.mouse.up();
+  assert((await design()).x > 0);
+  await page.click("#center");
+  assert.equal((await design()).x, 0);
+  await page.click('[aria-label="Italic serif"]');
+  for (const [format, height] of [
+    ["Poster", 2700],
+    ["Square", 2160],
+    ["Story", 3840],
+  ]) {
+    await page.getByRole("button", { name: format, exact: true }).click();
+    const [file] = await Promise.all([page.waitForEvent("download"), page.click("#export")]);
+    const data = await readFile(await file.path());
+    assert.equal(data.subarray(1, 4).toString(), "PNG");
+    assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [2160, height]);
+  }
+  await page.setViewportSize({ width: 320, height: 655 });
+  await page.fill("#title", "never_record_this");
+  await page.evaluate(() => {
+    HTMLCanvasElement.prototype.toBlob = (cb) => cb(null);
+  });
+  await page.click("#export");
+  await page.waitForSelector("#msg:text('Export failed')");
+  assert.deepEqual(
+    logs.map((line) => JSON.parse(line)),
+    [{ version: "1.0.0", operation: "export", code: "PNG_UNAVAILABLE" }],
+  );
+  assert.equal(await page.inputValue("#title"), "never_record_this");
+  await page.click("header a");
+  await page.waitForSelector("[data-index]");
+  assert.deepEqual(errors, []);
+  console.log("Press navigation, editing, three PNG sizes and failed export passed");
+} finally {
+  await browser.close();
+}
