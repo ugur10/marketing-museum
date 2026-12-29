@@ -19,11 +19,27 @@ try {
     await page.goto("https://preview.test/marketing-museum/");
     const capture = async (name) => {
       assert.deepEqual(errors, []);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      await page.screenshot({ path: "docs/" + name + "-" + width + ".png", fullPage: true });
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+      );
+      await page.screenshot({
+        path: "docs/" + name + "-" + width + ".png",
+        fullPage: true,
+      });
     };
     await page.locator("h1").waitFor();
     await capture("home");
+    if (width === 1440) {
+      for (let i = 0; i < 25; i++) {
+        await page.locator(".item").nth(i).press("Enter");
+        await page.getByText("Customer insight", { exact: true }).waitFor();
+        await page
+          .getByText("← Back to collection", { exact: true })
+          .press("Enter");
+      }
+    }
     await page.getByText("Compare two", { exact: false }).click();
     await page.getByLabel("Study 1").selectOption("3");
     await page.getByText("Wrapped", { exact: true }).waitFor();

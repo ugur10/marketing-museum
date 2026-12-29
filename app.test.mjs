@@ -23,15 +23,18 @@ function check(name, scenario) {
       document,
       window: { scrollTo() {} },
       confirm: () => true,
-      localStorage: { getItem: (k) => storage.get(k), setItem: (k, v) => storage.set(k, v) },
+      localStorage: {
+        getItem: (k) => storage.get(k),
+        setItem: (k, v) => storage.set(k, v),
+      },
     });
   });
 }
 
 check(
-  "Six illustrated studies and original links",
+  "25 illustrated studies and original links",
   `
-  assert.equal(exhibits.length,6);
+  assert.equal(exhibits.length,25);
   exhibits.forEach((e,i)=>{assert.match(e[9],/^https:/);
   assert.match(art(i),/<svg/)})
 `,
@@ -88,5 +91,21 @@ check(
   pair(0)
   assert.match(document.querySelector('#study0').innerHTML,/Wrapped/)
   assert.match(document.querySelector('#study1').innerHTML,/Shot on iPhone/)
+`,
+);
+check(
+  "timeline and lessons",
+  `assert.ok(exhibits.length>=25);assert.ok(exhibits.filter(e=>e[3]==='Missteps').length>=3);assert.equal(timeline()[0],6)`,
+);
+check(
+  "The 1980s show Nike alongside the new studies",
+  `
+era=1980
+assert.ok(matches(0))
+assert.ok(!matches(1))
+assert.equal(timeline().filter(matches).length,4)
+openCase(13)
+assert.match(root.innerHTML,/Next · Nike/)
+assert.match(root.innerHTML,/Positioning &amp; lesson/)
 `,
 );
