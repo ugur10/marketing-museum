@@ -563,11 +563,6 @@
           return fallback;
         }
       }
-      function saveData(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch {console.error(JSON.stringify({version:"2.0.0",operation:"save",code:"STORAGE_UNAVAILABLE"}))}
-      }
 
       const exhibits = [
         [
@@ -1254,6 +1249,7 @@
               " words · Saved locally"
             : "Removed";
         } catch {
+          console.error(JSON.stringify({version:"2.0.0",operation:"save",code:"STORAGE_UNAVAILABLE"}));
           status.textContent = "Session only";
         }
         document.querySelector("#save").textContent = notes[active]?.saved
