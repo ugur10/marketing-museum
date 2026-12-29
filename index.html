@@ -860,7 +860,9 @@
       }
       function gallery(f) {
         const atTools = document.querySelector("#collection")?.getBoundingClientRect?.().top;
-        const keep = f!=="Saved" && filter!=="Saved" && document.activeElement?.closest?.("#collection");
+        const tools = ".filters select, .filters button, .eras button";
+        const control = Array.from(document.querySelectorAll(tools)).indexOf(document.activeElement);
+        const sameCollection = f===filter;
         if (f !== filter) {
           search = "";
           era = 0;
@@ -902,7 +904,9 @@
         );
         document.querySelector("input").value = search;
         narrow(search);
-        if(keep){
+        if(control>=0){
+          const trigger = document.querySelectorAll(tools)[sameCollection ? control : 0];
+          trigger?.focus({preventScroll:true});
           const pos = document.querySelector("#collection").getBoundingClientRect().top;
           window.scrollTo(0,pos-atTools);
         }

@@ -44,6 +44,8 @@ try {
         assert.equal(await page.locator(".item").nth(i).evaluate(el => el===document.activeElement),true);
       }
     }
+    await page.locator(".eras button").last().press("Enter");
+    assert.ok(await page.locator(".eras button").last().evaluate(el=>el===document.activeElement));
     await page.getByText("Compare two", { exact: false }).click();
     await page.getByLabel("Study 1").selectOption("3");
     await page.getByText("Wrapped", { exact: true }).waitFor();
