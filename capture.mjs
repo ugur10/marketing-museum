@@ -44,6 +44,20 @@ try {
         assert.equal(await page.locator(".item").nth(i).evaluate(el => el===document.activeElement),true);
       }
     }
+    await page.locator(".highlights button").last().press("Enter");
+    await page.locator(".poster>button").press("Enter");
+    const proof=page.locator("#printRoom");
+    await proof.locator(".proofArt").press("Enter");
+    assert.equal(await proof.locator(".proofArt").getAttribute("aria-pressed"),"true");
+    await proof.locator(".proofArt").press("ArrowRight");
+    assert.equal(await proof.locator(".proofArt").evaluate(el=>el.style.getPropertyValue("--pivot")),"75% 50%");
+    await proof.locator(".proofArt").press("Enter");
+    const art=proof.getByRole("button",{name:"Artwork"});
+    await art.click();
+    assert.equal(await proof.locator(".print>g").evaluate(el=>getComputedStyle(el).opacity),"0");
+    await art.click();
+    await page.keyboard.press("Escape");
+    await page.locator("article>button").first().click();
     await page.locator(".eras button").last().press("Enter");
     assert.ok(await page.locator(".eras button").last().evaluate(el=>el===document.activeElement));
     await page.getByText("Compare two", { exact: false }).click();
