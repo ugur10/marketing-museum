@@ -115,3 +115,9 @@ check("Highlights are real exhibits, hidden in the notebook", `
  gallery("Saved")
  assert.doesNotMatch(root.innerHTML,/class="highlights"/)
 `)
+
+check("The full print is available directly from every exhibit",`
+  openCase(3)
+  assert.match(root.innerHTML,/id="printRoom"/)
+  assert.match(root.innerHTML,/View full poster/)
+`)

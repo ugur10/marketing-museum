@@ -180,7 +180,7 @@
       footer{border-top:1px solid;margin-top:6%;padding-top:15px}
       .exhibit,.pair{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding-top:3%;border-top:1px solid}
       .poster{position:sticky;top:24px;align-self:start;text-align:center}
-      .poster svg{max-width:min(100%,62vh);margin:auto;box-shadow:0 16px 34px #30281729}
+      .poster>button svg{max-width:min(100%,62vh);margin:auto;box-shadow:0 16px 34px #30281729}
       .caption{margin-top:24px}
       h1{font-size:clamp(50px,5vw,90px);line-height:.96;letter-spacing:-.066em;margin-bottom:25px}
       article .meta{color:#ad260a}
@@ -222,10 +222,65 @@
         .index .meta{flex-shrink:0;overflow-wrap:anywhere}
         .pair,.exhibit{display:block}
         .poster{position:static;margin:15px auto}
-        .poster svg{max-width:min(78%,40vh)}
+        .poster>button svg{max-width:min(78%,40vh)}
         .pair>div{margin:22px 0 50px}
         .pair h2{font-size:32px}
       }
+    .poster>button{display:block;margin:auto;cursor:zoom-in;width:100%;position:relative}
+.poster>button span{position:absolute;bottom:18px;inset-inline:0;width:max-content;margin:auto;border-radius:40px;padding:9px 19px;background:#171714;color:white;font-size:14px;box-shadow:0 2px 16px #0003}
+.poster>button:hover span{background:white;color:#171714}
+body:has(#printRoom[open]){overflow:hidden}
+#printRoom{text-align:left;width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:0;background:#191918;color:#faf4ec}
+.proof{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto 1fr;width:min(92%,1420px);margin:auto;height:100%;gap:0 5%}
+.proof header{width:100%;margin:0;display:flex;grid-column:1/-1;justify-content:space-between;align-items:center;height:72px;border-bottom:1px solid #fff3}
+.proof header span,.proof legend{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.proof button:is(:hover,:focus-visible){color:#ffae99}
+.proof button:focus-visible{outline:3px solid #ffaa6e;outline-offset:3px}
+.lightbox{display:grid;place-items:center;padding:26px 0;min-width:0}
+.proofArt{width:min(100%,(100dvh - 140px)*.7664);min-width:min(100%,160px);box-shadow:0 15px 56px #0008;cursor:zoom-in;overflow:hidden}
+.proofArt[aria-pressed=true]{cursor:zoom-out}
+.proofArt svg{transform-origin:var(--pivot,center);transition:scale .5s cubic-bezier(.2,.75,.17,1)}
+.proofArt[aria-pressed=true] svg{scale:2}
+.proof aside{align-self:center;padding:26px 0}
+.proof h2{font-size:clamp(44px,5.2vw,100px);letter-spacing:-.06em;line-height:1;margin:24px 0 40px;text-wrap:balance;overflow-wrap:anywhere}
+.proof h2 i{display:block;font:italic 400 1.05em/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;color:#ffab92;margin-top:6px}
+.swatches{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+.swatches span{display:flex;align-items:center;gap:8px}
+.swatches span:before{content:"";width:30px;aspect-ratio:1;border-radius:50%;border:1px solid #fff7;background:var(--paper)}
+.swatches span+span:before{background:var(--ink)}
+.proof fieldset{border:0;padding:0;margin:32px 0 15px;display:flex;flex-wrap:wrap;gap:8px}
+.proof legend{margin-bottom:12px}
+.proof fieldset button{padding:8px 15px;border:1px solid #fff7;border-radius:32px;font-size:14px}
+.proof fieldset [aria-pressed=true]{background:#f6f3ea;color:#161615}
+.proof fieldset button:hover{background:#ffab92;color:#171714}
+.proof p{max-width:33ch;font-size:15px;color:#c2bfb9}
+.proofArt .print>:is(g,text,path,rect){transition:opacity .32s,translate .42s cubic-bezier(.16,.75,.25,1)}
+.no-type .print>:is(path,text){opacity:0;translate:0 -14px}
+.no-art .print>g{opacity:0;translate:0 20px}
+.no-grain .print>rect{opacity:0}
+@media(max-width:760px){
+ .proof{display:block}.proof header{height:53px}.proof aside{padding:0 8px 30px}
+ .proof h2{font-size:36px;margin:10px 0 20px}.proof fieldset{margin-top:16px}
+ .proofArt{width:min(100%,38dvh)}.lightbox{padding:18px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes fan{from{opacity:.3;translate:var(--offset,0) 22%;rotate:var(--turn,-12deg);scale:.84}}
+ @keyframes setType{from{opacity:0;clip-path:inset(0 0 100%);translate:0 18px}to{clip-path:inset(0 0 -30%)}}
+ @keyframes develop{from{opacity:0;scale:.95}}
+ @keyframes spinInk{from{rotate:-90deg;scale:.72}}
+ .highlights button:first-child{--offset:58%;--turn:25deg}
+ .highlights button:nth-child(2){--offset:-45%;--turn:-28deg;animation-delay:.08s}
+ .highlights button{animation:fan .88s cubic-bezier(.23,.87,.18,1) backwards}
+ .highlights button:last-child{animation-delay:.15s}
+ .highlights:has(button:hover) button:not(:hover){scale:.94;filter:brightness(.87)}
+ .highlights button{transition:transform .45s cubic-bezier(.18,.76,.22,1),scale .42s,filter .42s}
+ :is(.highlights button:last-child,.item[data-index="3"]):is(:hover,:focus-visible) .print>g,.proofArt .print>g[clip-path="url(#proof-window3)"]{transform-origin:210px 210px;animation:spinInk 1.4s cubic-bezier(.16,.74,.2,1)}
+ .intro i,.exhibit article,.proof aside{animation:setType .56s cubic-bezier(.18,.75,.3,1) backwards}
+ .enter:has(.exhibit){animation:none}
+ .poster>button span{animation:develop .42s .36s backwards}
+ #printRoom[open] .proofArt{animation:develop .5s cubic-bezier(.17,.8,.22,1)}
+ .filters button,.filters select,.filters input,.proof button{transition:background .24s,color .24s}
+}
     </style>
   </head>
   <body>
@@ -854,9 +909,11 @@
       }
       let returnTop = 0, returnTarget;
       function back(){
+        const from=document.querySelector(".poster>button .print")?.getBoundingClientRect?.();
         gallery(filter);
         if(returnTarget) document.querySelector(returnTarget)?.focus?.({preventScroll:true});
         window.scrollTo(0,returnTop);
+        if(returnTarget) transfer(from,document.querySelector(returnTarget+" .print"));
       }
       function gallery(f) {
         const atTools = document.querySelector("#collection")?.getBoundingClientRect?.().top;
@@ -911,7 +968,63 @@
           window.scrollTo(0,pos-atTools);
         }
       }
+      function printRoom(i){
+        const [name,year,title,theme,bg,ink] = exhibits[i];
+        const print = art(i).replaceAll("grain"+i,"proof-grain"+i).replaceAll("window"+i,"proof-window"+i);
+        return `<dialog id="printRoom" aria-labelledby="roomTitle" style="--paper:${bg};--ink:${ink}">
+          <div class="proof">
+            <header><span>MM &nbsp; / &nbsp; Print room</span><button autofocus onclick="this.closest('dialog').close()">Close ×</button></header>
+            <div class="lightbox"><button class="proofArt" aria-label="Magnify poster" aria-pressed="false" onclick="magnify(this,event)">${print}</button></div>
+            <aside>
+              <div class="edition">No. ${String(i+1).padStart(2,"0")} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div>
+              <h2 id="roomTitle">${name}<i>${title}</i></h2>
+              <div class="swatches"><span>Paper ${bg}</span><span>Ink ${ink}</span></div>
+              <fieldset><legend>Poster layers</legend>
+              ${["Type","Artwork","Grain"].map((part,k)=>`<button aria-pressed="true" onclick="layer(this,'${['type','art','grain'][k]}')">${part}</button>`).join("")}
+              </fieldset>
+              <p>Toggle the layers or select the poster to inspect the print at 2×. Pan with the pointer or arrow keys.</p>
+            </aside>
+          </div>
+        </dialog>`;
+      }
+      function layer(el,part){
+        const hidden=el.closest("dialog").classList.toggle("no-"+part);
+        el.setAttribute("aria-pressed",String(!hidden));
+      }
+      function magnify(el,event){
+        const zoom = el.getAttribute("aria-pressed")!=="true";
+        el.setAttribute("aria-pressed",String(zoom));
+        el.setAttribute("aria-label",zoom?"Fit poster":"Magnify poster");
+        let x=50,y=50;
+        const pivot=()=>el.style.setProperty("--pivot", x+"% "+y+"%");
+        const pan = e=>{
+          const box=el.getBoundingClientRect();
+          x=(e.clientX-box.left)/box.width*100;
+          y=(e.clientY-box.top)/box.height*100;
+          pivot();
+        };
+        if(zoom && event.detail) pan(event);
+        else el.style.setProperty("--pivot","center");
+        el.onpointermove = zoom ? pan : null;
+        el.onkeydown = zoom ? e=>{
+          if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+          e.preventDefault();
+          x=Math.max(0,Math.min(100,x+25*((e.key==="ArrowRight")-(e.key==="ArrowLeft"))));
+          y=Math.max(0,Math.min(100,y+25*((e.key==="ArrowDown")-(e.key==="ArrowUp"))));
+          pivot();
+        } : null;
+      }
+      function transfer(from, destination) {
+        if(!from || !destination?.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const to=destination.getBoundingClientRect();
+        if(!to.width || from.bottom<0 || from.top>window.innerHeight) return;
+        const shiftX=from.x+from.width/2-to.x-to.width/2;
+        const shiftY=from.y+from.height/2-to.y-to.height/2;
+        destination.animate([{transform:`translate(${shiftX}px,${shiftY}px) scale(${from.width/to.width})`},{transform:"none"}],
+          {duration:520,easing:"cubic-bezier(.18,.76,.22,1)"});
+      }
       function openCase(i) {
+        const source=document.activeElement?.querySelector?.(".print")?.getBoundingClientRect();
         if(document.querySelector("#collection")?.isConnected){
           returnTop=window.scrollY;
           returnTarget=document.activeElement?.closest(".highlights") ? `.highlights button[onclick="openCase(${i})"]` : `.item[data-index="${i}"]`;
@@ -931,7 +1044,7 @@
           exhibits[i];
         show(
           nav() +
-            `<main class="enter"><section class="exhibit"><div class="poster">${art(i)}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
+            `<main class="enter"><section class="exhibit"><div class="poster"><button onclick="document.getElementById('printRoom').showModal()">${art(i)}<span>View full poster ↗︎</span></button>${printRoom(i)}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
  <article><button onclick="back()">← Back to collection</button>
  <div class="meta">${name} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div><h1>${title}</h1>
  <p>${fact}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Source · ${i < 6 ? name : "Wikipedia / " + decodeURIComponent(url.split("/").pop()).replaceAll("_", " ")} →</a>
@@ -942,6 +1055,7 @@
  <button id="save" onclick="saveNote()">Save to notebook</button><small id="status" role="status"></small></div>
  ${path.length > 1 ? `<button class="next" onclick="openCase(${nextId})">Next · ${exhibits[nextId][0]} →</button>` : '<button class="next" onclick="back()">Return to collection →</button>'}</article></section></main>`,
         );
+        transfer(source,document.querySelector(".poster>button .print"));
         document.querySelector("#draft").value = notes[i]?.text || "";
         document.querySelector("#draft").oninput = (e) => {
           notes[i] = { text: e.target.value, saved: true };
@@ -972,7 +1086,7 @@
         if (notes[i]?.saved) {
           if (!confirm("Remove this case and its draft?")) return;
           delete notes[i];
-          document.querySelector("#draft").value = "";
+        document.querySelector("#draft").value = "";
         } else
           notes[i] = {
             text: document.querySelector("#draft").value,
