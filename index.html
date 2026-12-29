@@ -281,6 +281,20 @@ body:has(#printRoom[open]){overflow:hidden}
  #printRoom[open] .proofArt{animation:develop .5s cubic-bezier(.17,.8,.22,1)}
  .filters button,.filters select,.filters input,.proof button{transition:background .24s,color .24s}
 }
+
+.proof header{position:relative;gap:6px}
+.proof header>span{font-weight:700}
+.proof header em{font-style:normal;color:#d0c9c2;margin-left:12px}
+.turns{display:flex;align-items:center;gap:16px;position:absolute;left:50%;translate:-50% 0}
+.turns span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.turns button{width:42px;border:1px solid #ffffff54;border-radius:50%;font-size:23px}
+.turns button:hover{background:#ffab92;color:#151515}
+.proof fieldset button[aria-pressed=true]:before{content:'';display:inline-block;width:7px;height:7px;background:#d64722;border-radius:50%;margin:0 7px 1px 0}
+@media(max-width:620px){.proof header em{display:none}.turns{gap:8px}.turns button{width:36px;min-height:36px}.proof header>button{font-size:14px}.turns span{letter-spacing:.02em}}
+@media(prefers-reduced-motion:no-preference){
+ #printRoom[open] .proofArt{animation:unfold .48s cubic-bezier(.23,.8,.19,1)}
+ @keyframes unfold{from{translate:calc(5% * var(--turn,0)) 0;opacity:.1;scale:.96}}
+}
     </style>
   </head>
   <body>
@@ -968,12 +982,18 @@ body:has(#printRoom[open]){overflow:hidden}
           window.scrollTo(0,pos-atTools);
         }
       }
-      function printRoom(i){
+      function printRoom(i,path){
+        const at=path.indexOf(i);
         const [name,year,title,theme,bg,ink] = exhibits[i];
         const print = art(i).replaceAll("grain"+i,"proof-grain"+i).replaceAll("window"+i,"proof-window"+i);
         return `<dialog id="printRoom" aria-labelledby="roomTitle" style="--paper:${bg};--ink:${ink}">
           <div class="proof">
-            <header><span>MM &nbsp; / &nbsp; Print room</span><button autofocus onclick="this.closest('dialog').close()">Close ×</button></header>
+            <header><span>MM <em>/ &nbsp; Print room</em></span>
+              ${at>=0 && path.length>1?`<div class="turns">
+                <button aria-label="Previous poster" onclick="turnPrint(${path.at(at-1)},-1)">←</button>
+                <span>${String(at+1).padStart(2,"0")} / ${String(path.length).padStart(2,"0")}</span>
+                <button aria-label="Next poster" onclick="turnPrint(${path[(at+1)%path.length]},1)">→</button>
+              </div>`:""}<button autofocus onclick="this.closest('dialog').close()">Close ×</button></header>
             <div class="lightbox"><button class="proofArt" aria-label="Magnify poster" aria-pressed="false" onclick="magnify(this,event)">${print}</button></div>
             <aside>
               <div class="edition">No. ${String(i+1).padStart(2,"0")} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div>
@@ -986,6 +1006,16 @@ body:has(#printRoom[open]){overflow:hidden}
             </aside>
           </div>
         </dialog>`;
+      }
+      function turnPrint(index,direction) {
+        document.getElementById("printRoom").close();
+        openCase(index);
+        const dialog=document.getElementById("printRoom");
+        dialog.style.setProperty("--turn",direction);
+        const trigger=document.querySelector(".poster>button");
+        trigger.focus({preventScroll:true});
+        dialog.showModal();
+        dialog.querySelectorAll(".turns button")[direction===1?1:0]?.focus({preventScroll:true});
       }
       function layer(el,part){
         const hidden=el.closest("dialog").classList.toggle("no-"+part);
@@ -1044,7 +1074,7 @@ body:has(#printRoom[open]){overflow:hidden}
           exhibits[i];
         show(
           nav() +
-            `<main class="enter"><section class="exhibit"><div class="poster"><button onclick="document.getElementById('printRoom').showModal()">${art(i)}<span>View full poster ↗︎</span></button>${printRoom(i)}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
+            `<main class="enter"><section class="exhibit"><div class="poster"><button onclick="document.getElementById('printRoom').showModal()">${art(i)}<span>View full poster ↗︎</span></button>${printRoom(i,path)}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
  <article><button onclick="back()">← Back to collection</button>
  <div class="meta">${name} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div><h1>${title}</h1>
  <p>${fact}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Source · ${i < 6 ? name : "Wikipedia / " + decodeURIComponent(url.split("/").pop()).replaceAll("_", " ")} →</a>

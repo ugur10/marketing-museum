@@ -121,3 +121,12 @@ check("The full print is available directly from every exhibit",`
   assert.match(root.innerHTML,/id="printRoom"/)
   assert.match(root.innerHTML,/View full poster/)
 `)
+
+check("Print room steps through the filtered timeline and wraps in either direction", `
+ gallery("Identity")
+ const studies=timeline().filter(j=>exhibits[j][3]==="Identity")
+ openCase(studies[0])
+ assert.match(root.innerHTML,/aria-label="Next poster"/)
+ assert.ok(root.innerHTML.includes("turnPrint("+studies.at(-1)+",-1)"))
+ assert.ok(root.innerHTML.includes("turnPrint("+studies[1]+",1)"))
+`)

@@ -56,6 +56,11 @@ try {
     await art.click();
     assert.equal(await proof.locator(".print>g").evaluate(el=>getComputedStyle(el).opacity),"0");
     await art.click();
+    const currentTitle=await proof.locator("h2").innerText();
+    await proof.getByRole("button",{name:"Next poster"}).press("Enter");
+    assert.notEqual(await proof.locator("h2").innerText(),currentTitle);
+    await proof.getByRole("button",{name:"Previous poster"}).press("Enter");
+    assert.equal(await proof.locator("h2").innerText(),currentTitle);
     await page.keyboard.press("Escape");
     await page.locator("article>button").first().click();
     await page.locator(".eras button").last().press("Enter");
