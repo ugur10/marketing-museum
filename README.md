@@ -2,11 +2,11 @@
 
 What did New Coke get wrong that Share a Coke got right?
 
-**[Explore the collection →](https://ugur10.github.io/marketing-museum/)**　 · 　[All 25 posters](docs/home-1440.png)　 · 　[Mobile](docs/home-390.png)
+**[Explore the collection →](https://ugur10.github.io/marketing-museum/)** · [Poster index](docs/home-1440.png) · [Mobile](docs/home-390.png)
 
-[![Three exhibition posters above the campaign timeline](docs/overview.png)](https://ugur10.github.io/marketing-museum/)
+[![Switching the type layer off and zooming in on the Spotify Wrapped poster](docs/demo.gif)](https://ugur10.github.io/marketing-museum/)
 
-Compare two of **25 illustrated studies** from 1947 to 2019. Read the original sources, try a writing prompt and keep drafts in a private browser notebook. Export them as text.
+Step into the **print room** to separate type from illustration. Compare 25 campaigns from 1947 to 2019, read the sources and save your own copy in a private browser notebook.
 
 <details>
 <summary>Run locally</summary>
