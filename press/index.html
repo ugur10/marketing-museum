@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Poster Press — Marketing Museum</title>
+    <link rel="stylesheet" href="../type.css" />
+    <link rel="stylesheet" href="press.css" />
+    <script defer src="model.js"></script>
+    <script defer src="draw.js"></script>
+    <script defer src="press.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../index.html" title="Back to Marketing Museum" aria-label="Marketing Museum"
+        ><svg width="40" viewBox="0 0 44 32" fill="currentColor" aria-hidden="true">
+          <path
+            d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"
+          /></svg
+      ></a>
+      <h1>Poster Press</h1>
+      <button id="undo" title="Undo" aria-label="Undo">
+        <svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8" /></svg>
+      </button>
+      <button id="redo" title="Redo" aria-label="Redo">
+        <svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M20 11H10q-7 0-7 8" /></svg>
+      </button>
+      <button id="export">
+        Export PNG <svg viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M3 16v5h18v-5" /></svg>
+      </button>
+    </header>
+    <main>
+      <section class="desk" aria-label="Artwork">
+        <div class="sizes" aria-label="Format" role="group">
+          <button>Poster</button><button>Square</button><button>Story</button>
+        </div>
+        <div class="area">
+          <div class="page">
+            <canvas
+              id="art"
+              width="1080"
+              height="1350"
+              tabindex="0"
+              aria-label="Poster preview. Drag or use arrow keys to move the artwork."
+            ></canvas>
+          </div>
+        </div>
+        <div class="dimensions">
+          <span id="size"></span
+          ><button id="center" title="Center artwork">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 1v6m0 10v6M1 12h6m10 0h6" /></svg
+            >Center art
+          </button>
+        </div>
+      </section>
+      <aside>
+        <div class="heading">
+          <h2>Design</h2>
+          <button id="mix">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 6h2c5 0 7 12 12 12h4M3 18h2q2 0 4-4m5-5q2-3 4-3h3m-3-3 3 3-3 3m0 6 3 3-3 3"
+              /></svg
+            >Shuffle
+          </button>
+        </div>
+        <div class="looks" role="group" aria-label="Composition"></div>
+        <div class="label">
+          <h3>Palette</h3>
+          <span id="paletteName"></span>
+        </div>
+        <div class="inks" role="group" aria-label="Palette"></div>
+        <label
+          >Density <output for="density"></output
+          ><input type="range" min="12" max="104" id="density"
+        /></label>
+        <label
+          >Rotation <output for="turn"></output><input type="range" min="-180" max="180" id="turn"
+        /></label>
+        <section class="copy">
+          <div class="heading">
+            <h2>Type</h2>
+            <div id="type" role="group" aria-label="Headline style">
+              <button aria-label="Sans serif">Aa</button
+              ><button aria-label="Italic serif">Aa</button>
+            </div>
+          </div>
+          <label>Headline<input id="title" maxlength="32" /></label>
+          <label>Top line<input id="subtitle" maxlength="70" /></label>
+          <div class="split">
+            <label>Place<input id="place" maxlength="45" /></label
+            ><label>Date & time<input id="date" maxlength="45" /></label>
+          </div>
+        </section>
+        <p>Drag the artwork to reposition it. Export before you leave to keep your poster.</p>
+      </aside>
+    </main>
+    <div id="msg" role="status"></div>
+  </body>
+</html>
