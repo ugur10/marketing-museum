@@ -300,7 +300,31 @@ body:has(#printRoom[open]){overflow:hidden}
 .to-press:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:470px){nav{gap:2.2vw;font-size:13px;width:94%}.mark{width:30px}nav button:last-child{padding:0 .6em}.to-press span{display:none}}
 @media(max-width:354px){nav{font-size:12px;gap:5px}}
-</style>
+
+ .tours{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 0}
+ .tours button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;text-align:left;position:relative;padding:16px 18px;min-width:0;background:var(--ticket);border:0;color:#211b17}
+ .tours button:after{content:"";position:absolute;inset:0 0 auto;height:100%;background:radial-gradient(circle at 0 50%,#f6f4eb 5px,transparent 6px),radial-gradient(circle at 100% 50%,#f6f4eb 5px,transparent 6px)}
+ .tours button:hover,.tours button[aria-pressed=true]{background:#1e1a17;color:var(--ticket)}
+ .tours button:hover svg{transform:rotate(-14deg)}
+ .tours svg{width:48px;height:48px;fill:currentColor;transition:transform .25s}
+ .tours b{font-size:clamp(17px,1.6vw,26px);letter-spacing:-.04em;line-height:1.05;display:block}
+ .tours small{display:block;text-transform:uppercase;font:600 11px/1.1 monospace;letter-spacing:.07em;margin-bottom:6px}
+ @media(max-width:420px){
+   nav{gap:6px;font-size:12px}
+   nav .compare{font-size:12px;white-space:nowrap}
+   nav button:last-child{white-space:nowrap}
+   nav .to-press{line-height:1.05}
+   .tours button{padding:10px 8px}
+   .tours b{font-size:15px}
+   .tours small{font-size:10px}
+ }
+ .room-nav{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-top:14px;font-size:14px}
+ .room-nav button{font-size:14px;border-radius:32px;border:1px solid #c0bbae;padding:8px 15px}
+ .room-nav button:hover{background:#211b17;color:white}
+ @media(max-width:850px){.tours{gap:6px}.tours button{padding:13px 11px;display:flex;align-items:flex-start;flex-direction:column;gap:6px}.tours svg{width:28px;height:28px}.tours b{font-size:16px}.tours small{font-size:11px;letter-spacing:0}}
+ @media(prefers-reduced-motion:reduce){.tours svg{transition:none}}
+
+    </style>
   </head>
   <body>
     <div id="app"></div>
@@ -934,6 +958,22 @@ body:has(#printRoom[open]){overflow:hidden}
         window.scrollTo(0,returnTop);
         if(returnTarget) transfer(from,document.querySelector(returnTarget+" .print"));
       }
+      function tour(theme) {
+        gallery(theme === filter ? "All" : theme);
+        const first = document.querySelector(".item:not([hidden])");
+        first?.focus?.({preventScroll: true});
+        document.querySelector("#collection").scrollIntoView?.({block:"start"});
+      }
+      function tours() {
+        const selections = [
+          ["Restraint", "Less, on purpose", "#bdcee8", "M4 4H44V44H4ZM11 11V37H37V11Z"],
+          ["Participation", "Pass it on", "#f6cc58", "M0 10H19L33 24L19 38H0L14 24ZM19 10H34L48 24L34 38H19L33 24Z"],
+          ["Missteps", "When ads backfire", "#f9997f", "M10 2L24 16L38 2L46 10L32 24L46 38L38 46L24 32L10 46L2 38L16 24L2 10Z"],
+        ];
+        return `<div class="tours" role="group" aria-label="Curated collections">${selections.map(([theme,title,color,mark]) =>
+          `<button style="--ticket:${color}" data-tour="${theme}" aria-pressed="${theme===filter}" onclick="tour('${theme}')">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="${mark}"/></svg><span><small>${exhibits.filter(e=>e[3]===theme).length} studies</small><b>${title}</b></span></button>`).join("")}</div>`;
+      }
       function gallery(f) {
         const atTools = document.querySelector("#collection")?.getBoundingClientRect?.().top;
         const tools = ".filters select, .filters button, .eras button";
@@ -956,6 +996,7 @@ body:has(#printRoom[open]){overflow:hidden}
           nav() +
             `<main class="enter">${f==="Saved" ? '<section class="intro"><h1>Notebook</h1><p>Drafts saved in this browser.</p></section>' : `<section class="intro"><div><div class="edition"><span>Independent archive</span>1947 — 2019</div><h1>Marketing <i>Museum</i></h1><p>25 campaigns that changed how we buy. <br>Study the idea. Write your own version.</p></div>
  <div class="highlights">${[5,0,3].map(i=>`<button aria-label="Open ${exhibits[i][0]} study" onclick="openCase(${i})">${art(i).replaceAll("grain"+i,"featured-grain"+i).replaceAll("window"+i,"featured-window"+i)}</button>`).join("")}</div></section>`}
+ ${f === "Saved" ? "" : tours()}
  <section id="collection"><div class="tools"><h2>${f==="Saved"?"Saved studies":"Collection"} <sup id="count"></sup></h2> <div class="filters"><select aria-label="Collection" onchange="gallery(this.value)">${["All", "Action", "Identity", "Restraint", "Participation", "Missteps", "Saved"].map((t) => `<option value="${t}" ${t === f ? "selected" : ""}>${t === "All" ? "All campaigns" : t}</option>`).join("")}</select>
  <input type="search" aria-label="Search collection" placeholder="Search the archive" oninput="narrow(this.value)">
  <button onclick="reverse=!reverse;gallery(filter)">${reverse ? "Newest ↓" : "Oldest ↑"}</button>
@@ -1079,7 +1120,8 @@ body:has(#printRoom[open]){overflow:hidden}
           exhibits[i];
         show(
           nav() +
-            `<main class="enter"><section class="exhibit"><div class="poster"><button onclick="document.getElementById('printRoom').showModal()">${art(i)}<span>View full poster ↗︎</span></button>${printRoom(i,path)}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
+            `<main class="enter"><section class="exhibit"><div class="poster"><button onclick="document.getElementById('printRoom').showModal()">${art(i)}<span>View full poster ↗︎</span></button>${printRoom(i,path)}
+ ${path.length>1 && path.includes(i) ? `<div class="room-nav"><button onclick="openCase(${path[(path.indexOf(i)+path.length-1)%path.length]})">Previous</button><b>${path.indexOf(i)+1} / ${path.length}</b><button onclick="openCase(${nextId})">Next</button></div>` : ""}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
  <article><button onclick="back()">← Back to collection</button>
  <div class="meta">${name} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div><h1>${title}</h1>
  <p>${fact}</p><a target="_blank" rel="noopener noreferrer" href="${url}">Source · ${i < 6 ? name : "Wikipedia / " + decodeURIComponent(url.split("/").pop()).replaceAll("_", " ")} →</a>
