@@ -65,6 +65,11 @@ try {
     await page.locator("article>button").first().click();
     await page.locator(".eras button").last().press("Enter");
     assert.ok(await page.locator(".eras button").last().evaluate(el=>el===document.activeElement));
+    await page.locator('[data-tour="Missteps"]').press("Enter");
+    assert.equal(await page.locator(".item:visible").count(), 3);
+    await page.keyboard.press("Enter");
+    await page.locator(".room-nav button").last().click();
+    assert.equal(await page.locator(".room-nav b").innerText(), "2 / 3");
     await page.getByText("Compare two", { exact: false }).click();
     await page.getByLabel("Study 1").selectOption("3");
     await page.getByText("Wrapped", { exact: true }).waitFor();
