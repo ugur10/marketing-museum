@@ -601,7 +601,7 @@ $("#project").onchange = async (e) => {
       }
       next.push(valid);
     }
-    if (dirty && !confirm("Replace your unsaved work with this zine?")) return;
+    if (dirty && !confirm("Replace your unsaved work with this zine?")) return announce("Unsaved changes");
     pages = next;
     cache = loaded;
     history = [];
