@@ -13,6 +13,7 @@ try {
   });
   await page.goto(new URL("index.html", import.meta.url).href);
   await page.click('a[href*="press/"]');
+  await page.waitForURL("**/press/index.html", { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   const design = () => page.evaluate(() => ({ ...d }));
   const initial = await design();
