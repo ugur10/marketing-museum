@@ -65,4 +65,28 @@ function historyFor(initial) {
     },
   };
 }
-if (typeof module !== "undefined") module.exports = { frame, design, historyFor };
+
+function encodePoster(state) {
+  return JSON.stringify({ app: "Poster Press", version: 1, design: state });
+}
+
+function decodePoster(text) {
+  const file = JSON.parse(text);
+  if (file?.app !== "Poster Press" || file.version !== 1) throw Error("Unknown format");
+  const state = file.design;
+  const keys = Object.keys(design());
+  if (!state || Object.keys(state).length !== keys.length ||
+      !keys.every(k => Object.hasOwn(state, k))) throw Error("Incomplete design");
+  for (const [key, limit] of Object.entries({ title: 32, subtitle: 70, place: 45, date: 45 })) {
+    const v = state[key];
+    if (typeof v !== "string" || v.length > limit || /[\r\n]/.test(v)) throw Error("Invalid text");
+  }
+  const inRange = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+  if (!["Poster", "Square", "Story"].includes(state.format) ||
+      !inRange(state.style, 0, styles.length - 1) || !inRange(state.paper, 0, palettes.length - 1) ||
+      typeof state.serif !== "boolean" || !inRange(state.turn, -180, 180) ||
+      !inRange(state.x, -45, 45) || !inRange(state.y, -45, 45) ||
+      !inRange(state.density, 12, 104)) throw Error("Invalid design");
+  return design(state);
+}
+if (typeof module !== "undefined") module.exports = { frame, design, historyFor, encodePoster, decodePoster };

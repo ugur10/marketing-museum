@@ -157,7 +157,7 @@ function cancelDrag() {
 art.onpointercancel = cancelDrag;
 document.onkeydown = (e) => {
   if (e.key === "Escape") cancelDrag();
-  if (e.target.matches("input:not([type=range])") || drag) return;
+  if (folio.open || e.target.matches("input:not([type=range])") || drag) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
     e.preventDefault();
     $(e.shiftKey ? "#redo" : "#undo").click();
@@ -205,3 +205,56 @@ document.fonts.ready.then(() => {
   thumbnails();
   paint();
 });
+
+const folio = $("#folio");
+const fileInput = $("#design-file");
+$("#files").onclick = () => {
+  const proof = $("#proof-art");
+  proof.width = 300;
+  proof.height = Math.round(proof.width * art.height / art.width);
+  proof.getContext("2d").drawImage(art, 0, 0, proof.width, proof.height);
+  $("#proof-title").textContent = d.title || "Untitled";
+  $("#proof-style").textContent = d.format + " / " + styles[d.style];
+  $("#proof-detail").textContent = palettes[d.paper][0] + " · " + (d.serif ? "Italic" : "Sans");
+  $("#file-error").textContent = "";
+  folio.showModal();
+};
+$("#exit-files").onclick = () => folio.close();
+function fileFailure(operation, code, text) {
+  console.error(JSON.stringify({ version: "1.0.0", operation, code }));
+  $("#file-error").textContent = text;
+}
+$("#save-design").onclick = () => {
+  try {
+    const file = new Blob([encodePoster(d)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = (d.title.replace(/[^\p{L}\p{N}]+/gu, "-") || "Poster") + ".press.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    folio.close();
+    message("Editable file ready");
+  } catch {
+    fileFailure("save", "DOWNLOAD_FAILED", "Couldn’t save the design. Try again.");
+  }
+};
+$("#open-design").onclick = () => fileInput.click();
+let readToken = 0;
+folio.onclose = () => { readToken++; };
+fileInput.onchange = async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  fileInput.value = "";
+  const token = ++readToken;
+  try {
+    if (file.size > 8192) throw Error("File too large");
+    const next = decodePoster(await file.text());
+    if (!folio.open || token !== readToken) return;
+    set(next, true);
+    folio.close();
+    message("Design opened · Undo to go back");
+  } catch {
+    if (folio.open && token === readToken)
+      fileFailure("open", "INVALID_DESIGN", "Choose a Poster Press design file (.press.json). Your current design is unchanged.");
+  }
+};

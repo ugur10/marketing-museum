@@ -44,6 +44,28 @@ try {
   await page.click("#center");
   assert.equal((await design()).x, 0);
   await page.click('[aria-label="Italic serif"]');
+  const beforeSave = await design();
+  await page.click("#files");
+  assert(await page.locator("#design-file").isHidden());
+  const [project] = await Promise.all([page.waitForEvent("download"), page.click("#save-design")]);
+  assert(project.suggestedFilename().endsWith(".press.json"));
+  await page.fill("#title", "A different poster");
+  await page.click("#files");
+  await page.setInputFiles("#design-file", await project.path());
+  await page.waitForSelector("#folio", { state: "hidden" });
+  assert.deepEqual(await design(), beforeSave);
+  await page.click("#undo");
+  assert.equal((await design()).title, "A different poster");
+  await page.click("#redo");
+  assert.deepEqual(await design(), beforeSave);
+  await page.click("#files");
+  await page.setInputFiles("#design-file", {
+    name: "bad.json", mimeType: "application/json", buffer: Buffer.from("private-example"),
+  });
+  await page.waitForSelector("#file-error:not(:empty)");
+  assert.deepEqual(await design(), beforeSave);
+  assert.deepEqual(JSON.parse(logs.shift()), { version: "1.0.0", operation: "open", code: "INVALID_DESIGN" });
+  await page.keyboard.press("Escape");
   for (const [format, height] of [
     ["Poster", 2700],
     ["Square", 2160],
