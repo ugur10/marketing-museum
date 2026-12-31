@@ -367,8 +367,8 @@ body:has(#printRoom[open]){overflow:hidden}
  .showcase .edition{justify-content:space-between}
 }
 @media(prefers-reduced-motion:no-preference){
- .showcase .highlights>*{animation:unfold .45s cubic-bezier(.18,.75,.25,1) backwards}
- @keyframes unfold{from{opacity:.2;scale:.88;translate:var(--fly,0) 12%;rotate:8deg}}
+ .showcase .highlights>*{animation:unfoldFeatured .45s cubic-bezier(.18,.75,.25,1) backwards}
+ @keyframes unfoldFeatured{from{opacity:.2;scale:.88;translate:var(--fly,0) 12%;rotate:8deg}}
  .rosette{animation:roll 3.6s ease-out}
  @keyframes roll{from{rotate:-15deg}}
 }
