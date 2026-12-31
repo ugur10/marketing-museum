@@ -220,11 +220,14 @@ $("#files").onclick = () => {
   displayPrints();
   folio.showModal();
   folio.scrollTop = 0;
+  if ($("#file-error").textContent) $("#file-error").scrollIntoView({ block: "nearest" });
 };
 $("#exit-files").onclick = () => folio.close();
 function fileFailure(operation, code, text) {
   console.error(JSON.stringify({ version: "1.0.0", operation, code }));
-  $("#file-error").textContent = text;
+  const alert = $("#file-error");
+  alert.textContent = text;
+  if (folio.open) alert.scrollIntoView({ block: "nearest" });
 }
 $("#save-design").onclick = () => {
   try {
@@ -294,6 +297,11 @@ function displayPrints(limit = pageSize) {
       tile.setAttribute("aria-label", "Open print " + (i + 1) + ", " + title + ", " + styles[item.style] + ", " + palettes[item.paper][0]);
       tile.append(print, title);
       tile.onclick = () => {
+        if (encodePoster(item) === encodePoster(d)) {
+          folio.close();
+          message("Already editing this print");
+          return;
+        }
         set(item, true);
         folio.close();
         message("Print opened · Undo to go back");

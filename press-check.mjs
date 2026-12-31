@@ -93,6 +93,8 @@ try {
   await page.click("#files");
   await page.click("#collect");
   await page.waitForSelector("#prints button");
+  await page.click("#prints button");
+  assert.equal(await page.innerText("#msg"), "Already editing this print");
   await page.reload();
   await page.fill("#title", "Another study");
   await page.click("#files");
