@@ -157,7 +157,7 @@ function cancelDrag() {
 art.onpointercancel = cancelDrag;
 document.onkeydown = (e) => {
   if (e.key === "Escape") cancelDrag();
-  if (folio.open || e.target.matches("input:not([type=range])") || drag) return;
+  if (folio.open || campaign.open || e.target.matches("input:not([type=range])") || drag) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
     e.preventDefault();
     $(e.shiftKey ? "#redo" : "#undo").click();
@@ -354,3 +354,94 @@ $("#next-task").onclick = () => {
   assignBrief();
 };
 assignBrief();
+
+// PNGs are already compressed. Write a small, uncompressed ZIP with fixed ASCII names.
+function archive(files) {
+  const local = [], directory = [];
+  const table = Uint32Array.from({ length: 256 }, (_, c) => {
+    for (let bit = 0; bit < 8; bit++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+    return c;
+  });
+  const u16 = n => [n & 255, (n >>> 8) & 255];
+  const u32 = n => [...u16(n), ...u16(n >>> 16)];
+  let offset = 0, size = 0;
+  for (const [name, bytes] of files) {
+    const path = new TextEncoder().encode(name);
+    let crc = -1;
+    for (const b of bytes) crc = (crc >>> 8) ^ table[(crc ^ b) & 255];
+    const common = [20,0, 0,0, 0,0, 0,0, 33,0, ...u32(~crc), ...u32(bytes.length),
+      ...u32(bytes.length), ...u16(path.length), 0,0];
+    const header = new Uint8Array([80,75,3,4, ...common, ...path]);
+    const entry = new Uint8Array([80,75,1,2, 20,0, ...common, 0,0, 0,0, 0,0, 0,0,0,0, ...u32(offset), ...path]);
+    local.push(header, bytes);
+    directory.push(entry);
+    offset += header.length + bytes.length;
+    size += entry.length;
+  }
+  const count = u16(files.length);
+  const end = new Uint8Array([80,75,5,6, 0,0,0,0, ...count, ...count, ...u32(size), ...u32(offset), 0,0]);
+  return new Blob([...local, ...directory, end], { type: "application/zip" });
+}
+
+const campaign = $("#campaign");
+const formats = ["Poster", "Square", "Story"];
+const pack = $("#pack");
+const kitStatus = $("#pack-status");
+let edition;
+$("#exit-kit").onclick = () => campaign.close();
+$("#kit").onclick = () => {
+  if (pack.disabled) return;
+  edition = { ...d };
+  kitStatus.textContent = "";
+  try {
+    $("#sheets").replaceChildren(...formats.map(format => {
+      const sheet = document.createElement("figure");
+      const preview = document.createElement("canvas");
+      const label = document.createElement("figcaption");
+      const [w,h] = frame(format);
+      preview.width = 360;
+      preview.height = Math.round(360 * h/w);
+      draw(preview, { ...edition, format });
+      label.textContent = w + " × " + h;
+      sheet.append(preview, format, label);
+      return sheet;
+    }));
+  } catch {
+    console.error(JSON.stringify({ version:"1.1.0", operation:"campaign", code:"PREVIEW_FAILED" }));
+    message("Preview unavailable. Try again or export a single PNG.");
+    return;
+  }
+  campaign.showModal();
+};
+pack.onclick = async () => {
+  const files = [];
+  const state = edition;
+  pack.disabled = true;
+  try {
+    await document.fonts.ready;
+    for (const format of formats) {
+      if (!campaign.open) return;
+      kitStatus.textContent = "Rendering " + format.toLowerCase() + "…";
+      const canvas = document.createElement("canvas");
+      [canvas.width, canvas.height] = frame(format);
+      draw(canvas, { ...state, format });
+      const image = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      canvas.width = canvas.height = 0;
+      if (!image) throw Error();
+      files.push([format + ".png", new Uint8Array(await image.arrayBuffer())]);
+    }
+    if (!campaign.open) return;
+    files.push(["Design.press.json", new TextEncoder().encode(encodePoster(state))]);
+    const link = document.createElement("a");
+    link.download = (state.title.replace(/[^\p{L}\p{N}]+/gu, "-") || "Poster") + "-kit.zip";
+    link.href = URL.createObjectURL(archive(files));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    kitStatus.textContent = "Your kit is ready.";
+  } catch {
+    console.error(JSON.stringify({ version:"1.1.0", operation:"campaign", code:"ARCHIVE_FAILED" }));
+    kitStatus.textContent = "Couldn’t make the kit. Try exporting individual PNGs.";
+  } finally {
+    pack.disabled = false;
+  }
+};

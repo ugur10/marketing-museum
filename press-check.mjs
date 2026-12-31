@@ -17,6 +17,38 @@ try {
   await page.evaluate(() => document.fonts.ready);
   const design = () => page.evaluate(() => ({ ...d }));
   const initial = await design();
+  assert.equal(await page.locator("#kit").count(), 1);
+  await page.locator("#kit").press("Enter");
+  assert.equal(await page.locator("#sheets canvas").count(), 3);
+  const [kit] = await Promise.all([page.waitForEvent("download"), page.click("#pack")]);
+  const data = await readFile(await kit.path());
+  let at = 0;
+  for (const [name, height] of [["Poster.png",2700], ["Square.png",2160], ["Story.png",3840], ["Design.press.json",0]]) {
+    assert.equal(data.readUInt32LE(at), 0x04034b50);
+    const length = data.readUInt32LE(at+18), start = at+30+data.readUInt16LE(at+26);
+    assert.equal(data.toString("utf8",at+30,start),name);
+    if (height) assert.deepEqual([data.readUInt32BE(start+16),data.readUInt32BE(start+20)],[2160,height]);
+    else assert.deepEqual(JSON.parse(data.toString("utf8",start,start+length)).design,initial);
+    at = start + length;
+  }
+  assert.equal(data.readUInt32LE(at),0x02014b50);
+  assert.equal(data.readUInt32LE(data.length-22),0x06054b50);
+  await page.keyboard.press("Escape");
+  assert.deepEqual(await design(), initial);
+  await page.evaluate(() => {
+    const context = HTMLCanvasElement.prototype.getContext;
+    let previews = 0;
+    HTMLCanvasElement.prototype.getContext = function (...args) {
+      if (this.width === 360 && ++previews === 2) {
+        HTMLCanvasElement.prototype.getContext = context;
+        return null;
+      }
+      return context.apply(this, args);
+    };
+  });
+  await page.click("#kit");
+  assert(await page.locator("#campaign").isHidden());
+  assert.deepEqual(JSON.parse(logs.shift()), { version: "1.1.0", operation: "campaign", code: "PREVIEW_FAILED" });
   assert.equal(initial.title, "Offbeat");
   for (const width of [320, 390, 760, 780, 950, 1380]) {
     await page.setViewportSize({ width, height: 740 });

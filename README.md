@@ -1,6 +1,6 @@
 # <img src="docs/mark.svg" width="34" height="34" align="center" alt="">  Marketing Museum
 
-Study 25 campaigns, then make a poster of your own.
+Explore 25 campaigns. Design a poster, a square post and a story in one sitting.
 
 **[Open Poster Press →](https://ugur10.github.io/marketing-museum/press/)** · [Explore the collection](https://ugur10.github.io/marketing-museum/)
 
@@ -11,7 +11,7 @@ Study 25 campaigns, then make a poster of your own.
 
 Use the arrow keys on the featured poster to flip through the archive, or browse by era and theme. Each campaign includes sources, an original illustration and the customer insight behind it. In the [print room](docs/print-room.gif), separate the type from the art. Your notes stay in this browser.
 
-In Poster Press, drag the art or use the arrow keys. Open **Design files** for six creative briefs and a shelf of your own prints. The shelf stays in this browser. Save an editable file to keep a backup, or export a 2160 px wide PNG.
+In Poster Press, drag the art or use the arrow keys. Open **Design files** for six creative briefs and a shelf of your own prints. The shelf stays in this browser. Choose **Campaign kit** for a ZIP with three 2160 px wide PNGs and an editable design file.
 
 [Poster examples](docs/editions.jpg) · [Poster index](docs/home-1440.png) · [Mobile](docs/home-390.png)
 
