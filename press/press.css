@@ -452,3 +452,48 @@ p {
     min-height: 430px;
   }
 }
+
+#design-file[hidden] {display:none}
+#files {margin-left:8px}
+#folio {
+  width:min(400px, 93vw);
+  padding:20px;
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid #28261d26;
+  border-radius:16px;
+  box-shadow:0 18px 60px #12110c38;
+}
+#folio::backdrop {background:#201d2a66;backdrop-filter:blur(5px)}
+#folio .heading {margin:0 0 14px}
+#folio p {margin:14px 0;font-size:14px;color:#4c4a43;line-height:1.5}
+#folio .proof {
+  display:grid;
+  grid-template-columns:29% minmax(0,1fr);
+  gap:22px;
+  padding:24px;
+  align-items:center;
+  background:repeating-linear-gradient(120deg,#3e310407 0 1px,transparent 1px 4px),#eeeadd;
+  border-radius:8px;
+}
+#proof-art {display:block;width:100%;rotate:-6deg;box-shadow:0 5px 10px #34272338}
+#proof-style {font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+#proof-title {display:block;font-size:clamp(23px,5vw,31px);letter-spacing:-.05em;line-height:1.04;margin:7px 0;overflow-wrap:anywhere}
+#proof-detail {font-size:13px}
+#save-design,#open-design {width:100%;padding:12px;border-radius:30px;border:1px solid var(--rule);font-weight:600}
+#save-design {background:var(--ink);color:white;margin-bottom:8px}
+#save-design:hover {background:#3b3934}
+#file-error:not(:empty) {margin-top:12px;color:#9c351d}
+@media(max-width:760px){
+  #files span {display:none}
+  #files {margin:0}
+}
+@media(max-width:409px){
+  #export svg {display:none}
+  #export {padding-inline:9px}
+}
+@media(max-width:360px){
+  h1 {font-size:14px;white-space:nowrap}
+  header {padding-inline:7px}
+  #export {font-size:12px;margin-left:2px;padding-inline:7px}
+}

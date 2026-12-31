@@ -11,7 +11,7 @@ Study 25 campaigns, then make a poster of your own.
 
 Use the arrow keys on the featured poster to flip through the archive, or browse by era and theme. Each campaign includes sources, an original illustration and the customer insight behind it. In the [print room](docs/print-room.gif), separate the type from the art. Your notes stay in this browser.
 
-In Poster Press, drag the art or use the arrow keys. Export a 2160 px wide PNG before leaving. Designs are temporary.
+In Poster Press, drag the art or use the arrow keys. Use **Design files** to save and reopen an editable copy, or export a 2160 px wide PNG. Files stay on your device.
 
 [Poster examples](docs/editions.jpg) · [Poster index](docs/home-1440.png) · [Mobile](docs/home-390.png)
 

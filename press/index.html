@@ -25,6 +25,9 @@
       <button id="redo" title="Redo" aria-label="Redo">
         <svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M20 11H10q-7 0-7 8" /></svg>
       </button>
+      <button id="files" aria-haspopup="dialog" title="Save or open an editable design" aria-label="Design files">
+        <svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM3 11h18"/></svg><span>Design files</span>
+      </button>
       <button id="export">
         Export PNG <svg viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M3 16v5h18v-5" /></svg>
       </button>
@@ -94,9 +97,26 @@
             ><label>Date & time<input id="date" maxlength="45" /></label>
           </div>
         </section>
-        <p>Drag the artwork to reposition it. Export before you leave to keep your poster.</p>
+        <p>Drag the artwork to reposition it. Keep an editable copy in Design files, or export a PNG.</p>
       </aside>
     </main>
+    <dialog id="folio" aria-labelledby="folio-title">
+      <div class="heading">
+        <h2 id="folio-title">Design files</h2>
+        <button id="exit-files" aria-label="Close design files">
+          <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+      <div class="proof">
+        <canvas id="proof-art" aria-hidden="true"></canvas>
+        <div><small id="proof-style"></small><strong id="proof-title"></strong><span id="proof-detail"></span></div>
+      </div>
+      <p>Save an editable copy to this device. Open it here later to change the artwork or text.</p>
+      <button id="save-design">Save design (.json)</button>
+      <button id="open-design">Open design…</button>
+      <input id="design-file" type="file" accept=".json,application/json" hidden />
+      <div id="file-error" role="alert"></div>
+    </dialog>
     <div id="msg" role="status"></div>
   </body>
 </html>

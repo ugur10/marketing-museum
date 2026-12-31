@@ -33,3 +33,20 @@ test("Undo and redo change the whole design, and new changes discard old futures
   h.add(design({ ...start, format: "Square" }));
   assert.equal(h.canRedo, false);
 });
+
+test("Editable files round-trip every setting, without retaining unrecognized data", async () => {
+  const { encodePoster, decodePoster } = await import("./press/model.js");
+  const sample = design({
+    title: "L'été <live>", subtitle: "In concert", place: "İstanbul", date: "08/22",
+    style: 3, format: "Story", paper: 5, serif: true, x: 19, y: -43, density: 100, turn: -178,
+  });
+  assert.deepEqual(decodePoster(encodePoster(sample)), sample);
+  for (const patch of [{ paper: 7 }, { format: "Other" }, { serif: "false" }, { turn: null },
+    { title: "X".repeat(33) }, { title: "two\nlines" }, { x: 0.5 }, { extra: true }]) {
+    assert.throws(() => decodePoster(encodePoster({ ...sample, ...patch })));
+  }
+  for (const text of ["{}", "not json", "null", '{"version":1,"design":{}}',
+    encodePoster(sample).replace('"version":1', '"version":2')]) {
+    assert.throws(() => decodePoster(text));
+  }
+});
