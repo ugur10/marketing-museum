@@ -34,9 +34,10 @@
     </header>
     <main>
       <section class="desk" aria-label="Artwork">
-        <div class="sizes" aria-label="Format" role="group">
+        <div class="formats"><div class="sizes" aria-label="Format" role="group">
           <button>Poster</button><button>Square</button><button>Story</button>
         </div>
+        <button id="kit" aria-haspopup="dialog">Campaign kit</button></div>
         <div class="area">
           <div class="page">
             <canvas
@@ -130,6 +131,16 @@
       </div>
       <input id="design-file" type="file" accept=".json,application/json" hidden />
       <div id="file-error" role="alert"></div>
+    </dialog>
+    <dialog id="campaign" aria-labelledby="kit-title">
+      <div class="heading">
+        <h2 id="kit-title">Campaign kit</h2>
+        <button id="exit-kit" aria-label="Close campaign kit"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div id="sheets"></div>
+      <p>Three full-size PNGs and the editable design in one ZIP.</p>
+      <button id="pack">Download kit</button>
+      <div id="pack-status" role="status"></div>
     </dialog>
     <div id="msg" role="status"></div>
   </body>

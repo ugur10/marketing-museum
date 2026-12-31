@@ -520,3 +520,32 @@ p {
   #prints canvas {transition:transform .25s ease}
   #prints button:is(:hover,:focus-visible) canvas{transform:translateY(-3px) rotate(-4deg)}
 }
+
+.formats {display:flex;align-items:center;gap:10px}
+#kit {font-size:14px;font-weight:600;background:#f7f6f0;border:1px solid #cecfc4}
+#kit:hover {background:#fff}
+#campaign {width:min(740px,95vw);padding:clamp(14px,3vw,30px);color:var(--ink);background:var(--paper);border:0;border-radius:16px;box-shadow:0 20px 80px #100d1533}
+#campaign::backdrop {background:#24202a70;backdrop-filter:blur(6px)}
+#campaign h2 {font-size:26px;letter-spacing:-.045em}
+#sheets {background:repeating-linear-gradient(120deg,#3e310407 0 1px,transparent 1px 4px),#eeeade;display:grid;grid-template-columns:1fr 1.2fr .72fr;gap:4%;padding:6% 5% 4%;border-radius:10px;align-items:end}
+#sheets figure {text-align:center;min-width:0;margin:0;font-weight:600;font-size:15px}
+#sheets canvas {display:block;width:100%;margin:0 auto 18px;box-shadow:0 6px 13px #362d2345}
+#sheets figcaption {font-size:13px;font-weight:400;color:#505047;margin-top:4px}
+#campaign p {text-align:center;margin:20px 0 14px}
+#pack {width:100%;font-weight:600;background:var(--ink);color:white;padding:14px;border-radius:30px}
+#pack-status:not(:empty) {text-align:center;margin-top:12px}
+@media(max-width:450px){
+  .formats {gap:4px}
+  .formats .sizes button {padding:0 7px}
+  #kit {padding:0 7px;font-size:12px;min-height:33px}
+  #sheets {grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+  #sheets figure:last-child {grid-row:1/3;grid-column:2;align-self:center}
+  #sheets canvas {max-height:18vh;object-fit:contain;width:auto;max-width:100%;margin-bottom:8px}
+  #sheets figure:last-child canvas {max-height:38vh}
+}
+@media(prefers-reduced-motion:no-preference){
+  #campaign[open] canvas {animation:lay .32s ease-out backwards}
+  #sheets figure:nth-child(2) canvas {animation-delay:60ms}
+  #sheets figure:last-child canvas {animation-delay:120ms}
+  @keyframes lay {from{opacity:0;transform:translateY(-10px) rotate(-4deg)}}
+}
