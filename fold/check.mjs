@@ -64,11 +64,21 @@ try {
     }
     await q("#spreads").click();
     const fixture = await q("#book canvas").first().screenshot();
+    await page.evaluate(() => {
+      const load = window.createImageBitmap;
+      window.createImageBitmap = (file) =>
+        new Promise((resolve) => {
+          window.resumeLoad = () => resolve(load.call(window, file));
+        });
+    });
     await q("#photo").setInputFiles({
       name: "sample.png",
       mimeType: "image/png",
       buffer: fixture,
     });
+    for (const control of ["#open", "#print", "#save", "#add"])
+      assert(await q(control).isDisabled());
+    await page.evaluate(() => window.resumeLoad());
     await q("#crop").waitFor();
     await q("#zoom").press("End");
     const [dl] = await Promise.all([
@@ -92,6 +102,12 @@ try {
     });
     await q("#crop").waitFor();
     assert.equal(await q("#zoom").inputValue(), "300");
+    await q("#pages button").first().press("Enter");
+    assert(
+      await q("#pages button")
+        .first()
+        .evaluate((el) => el === document.activeElement),
+    );
     await q("#print").click();
     assert(await q("dialog").isVisible());
     await page.keyboard.press("Escape");

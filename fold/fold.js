@@ -340,6 +340,8 @@ function syncArt() {
       : "Drop a photo on the book or choose a JPEG, PNG or WebP. Images stay on this device.";
 }
 function render() {
+  const active = document.activeElement.closest("#pages, #palette");
+
   const referenced = new Set(
     [...pages, ...history.flatMap((state) => state.pages)].map((p) => p.photo),
   );
@@ -374,6 +376,7 @@ function render() {
   );
   syncArt();
   preview();
+  active?.querySelector("[aria-pressed=true]")?.focus({ preventScroll: true });
 }
 function shift(step) {
   const next = index + step;
@@ -440,6 +443,41 @@ for (const key of fields) {
 $("#clear").onclick = () => change(() => (pages[index] = page()));
 $("#remove").onclick = () => change(() => (current().photo = ""));
 $("#add").onclick = () => $("#photo").click();
+function loading(state) {
+  busy = state;
+  for (const id of [
+    "#save",
+    "#print",
+    "#go",
+    "#open",
+    "#add",
+    "#remove",
+    "#clear",
+  ])
+    $(id).disabled = state;
+  if (state) announce("Loading…");
+}
+// Fold writes JPEGs from canvas. Read the frame size before allocating decoded pixels.
+function checkJPEG(url) {
+  const bytes = atob(url.slice(url.indexOf(",") + 1));
+  const word = (i) => bytes.charCodeAt(i) * 256 + bytes.charCodeAt(i + 1);
+  if (word(0) !== 0xffd8) throw Error();
+  for (let i = 2; i + 8 < bytes.length; ) {
+    if (bytes.charCodeAt(i) !== 255) throw Error();
+    const marker = bytes.charCodeAt(i + 1),
+      length = word(i + 2);
+    if (length < 2 || i + length + 2 > bytes.length || marker === 0xda)
+      throw Error();
+    if ([192, 193, 194].includes(marker)) {
+      const width = word(i + 7),
+        height = word(i + 5);
+      if (!width || !height || Math.max(width, height) > 1900) throw Error();
+      return;
+    }
+    i += 2 + length;
+  }
+  throw Error();
+}
 async function decode(url) {
   const im = new Image();
   im.src = url;
@@ -449,7 +487,7 @@ async function decode(url) {
 async function addPhoto(file) {
   if (busy || !file) return;
   const target = current();
-  busy = true;
+  loading(true);
   try {
     if (
       !["image/jpeg", "image/webp", "image/png"].includes(file.type) ||
@@ -483,7 +521,7 @@ async function addPhoto(file) {
     );
     announce("Choose an image under 15 MB");
   } finally {
-    busy = false;
+    loading(false);
   }
 }
 $("#photo").onchange = (e) => {
@@ -516,7 +554,7 @@ $("#project").onchange = async (e) => {
   const file = e.target.files[0];
   e.target.value = "";
   if (!file || busy) return;
-  busy = true;
+  loading(true);
   try {
     if (file.size > 48000000) throw Error();
     const data = JSON.parse(await file.text());
@@ -555,6 +593,7 @@ $("#project").onchange = async (e) => {
       if (p.photo) {
         if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo))
           throw Error();
+        checkJPEG(p.photo);
         const im = await decode(p.photo);
         if (Math.max(im.width, im.height) > 1900) throw Error();
         loaded.set(p.photo, im);
@@ -584,7 +623,7 @@ $("#project").onchange = async (e) => {
     );
     announce("Choose a valid Fold file");
   } finally {
-    busy = false;
+    loading(false);
   }
 };
 function paperSize() {
@@ -618,7 +657,7 @@ window.onbeforeprint = () =>
   );
 window.onafterprint = () => $("#output").replaceChildren();
 window.onbeforeunload = (e) => {
-  if (dirty) {
+  if (dirty || busy) {
     e.preventDefault();
     e.returnValue = true;
   }
