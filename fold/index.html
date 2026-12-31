@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta
+    name="description"
+    content="Turn a single sheet into an eight-page zine. Add images, design spreads and print at home."
+  />
+  <title>Fold · One-sheet zine studio</title>
+  <link rel="stylesheet" href="fold.css" />
+  <link rel="icon" href="mark.svg" />
+  <script defer src="fold.js"></script>
+  <header>
+    <h1><img alt="" src="mark.svg" />Fold</h1>
+    <span id="status" role="status">One-sheet zine studio</span>
+    <nav>
+      <button id="undo" title="Undo (Ctrl or Cmd + Z)" disabled>Undo</button>
+      <button id="open">Open</button
+      ><input id="project" type="file" accept=".json" hidden />
+      <button id="save">Save file</button>
+      <button class="primary" id="print">Print zine</button>
+    </nav>
+  </header>
+  <main>
+    <aside>
+      <div class="row">
+        <h2>Pages</h2>
+        <small>8</small>
+      </div>
+      <div id="pages" aria-label="Choose a page"></div>
+      <div class="pair">
+        <button
+          id="earlier"
+          title="Move page earlier"
+          aria-label="Move page earlier"
+        >
+          ←</button
+        ><button
+          id="later"
+          title="Move page later"
+          aria-label="Move page later"
+        >
+          →
+        </button>
+      </div>
+    </aside>
+    <section aria-label="Preview">
+      <div class="switch">
+        <button id="spreads" aria-pressed="true">Book</button
+        ><button id="flat" aria-pressed="false">Print sheet</button>
+      </div>
+      <div class="surface"><div id="book"></div></div>
+      <div class="controls">
+        <button id="prev" aria-label="Previous spread">‹</button
+        ><b id="caption"></b
+        ><button id="next" aria-label="Next spread">›</button>
+      </div>
+    </section>
+    <form onsubmit="return false">
+      <div class="row">
+        <h2 id="page-title">Front cover</h2>
+        <button id="clear" type="button">Clear page</button>
+      </div>
+      <label
+        >Title<input id="headline" maxlength="52" autocomplete="off"
+      /></label>
+      <label
+        >Text<textarea id="copy" maxlength="350" rows="4"></textarea>
+      </label>
+      <div class="pair">
+        <label
+          >Layout<select id="layout">
+            <option>Cover</option>
+            <option>Journal</option>
+            <option>Print</option>
+            <option>Type</option>
+          </select></label
+        >
+        <label
+          >Lettering<select id="font">
+            <option>Editorial</option>
+            <option>Grotesk</option>
+            <option>Italic</option>
+          </select></label
+        >
+      </div>
+      <fieldset>
+        <legend>Paper &amp; ink</legend>
+        <div id="palette"></div>
+      </fieldset>
+      <label id="art-label"
+        >Illustration<select id="motif">
+          <option>Horizon</option>
+          <option>Moon</option>
+          <option>Orbit</option>
+          <option>Bloom</option>
+          <option>None</option>
+        </select></label
+      >
+      <div id="crop" hidden>
+        <label>Zoom<input type="range" min="100" max="300" id="zoom" /></label>
+        <div class="pair">
+          <label
+            >Horizontal<input type="range" min="0" max="100" id="x" /></label
+          ><label
+            >Vertical<input id="y" type="range" min="0" max="100"
+          /></label>
+        </div>
+      </div>
+      <input
+        id="photo"
+        type="file"
+        hidden
+        accept="image/jpeg,image/png,image/webp"
+      />
+      <div class="pair">
+        <button type="button" id="add">Add image</button
+        ><button type="button" id="remove" hidden>Remove</button>
+      </div>
+      <p id="hint">
+        Drop a photo on the book or choose a JPEG, PNG or WebP. Images stay on
+        this device.
+      </p>
+    </form>
+  </main>
+  <footer>
+    <button id="guide">How to fold</button><span>One sheet · Eight pages</span
+    ><label
+      >Paper
+      <select id="paper">
+        <option>A4</option>
+        <option>US Letter</option>
+      </select></label
+    >
+  </footer>
+  <dialog aria-labelledby="instructions">
+    <button id="close" aria-label="Close">×</button>
+    <h2 id="instructions">From sheet to book</h2>
+    <svg
+      viewBox="0 0 420 116"
+      width="100%"
+      fill="none"
+      stroke="#222"
+      stroke-width="1.6"
+      aria-hidden="true"
+    >
+      <path fill="#f4efdf" d="M9 16H121V96H9Z M151 16H263V96H151Z" />
+      <path
+        stroke-dasharray="3 3"
+        d="M9 56H121M37 16V96M65 16V96M93 16V96M151 56H263M179 16V96M207 16V96M235 16V96"
+      />
+      <path stroke="#f54d22" stroke-width="4" d="M179 56H235" />
+      <path
+        fill="#fff"
+        d="M298 25L321 31L348 13L376 31L400 25V76L376 82L348 103L321 82L298 76Z"
+      />
+      <path
+        fill="#f54d22"
+        d="M321 31L348 51V103L321 82ZM376 31L348 51V103L376 82Z"
+      />
+      <path d="M321 31L348 13L376 31L348 51Z" />
+    </svg>
+    <ol>
+      <li>
+        Print one-sided in landscape. Use the matching paper size, turn off
+        headers and footers, and keep the sheet centred.
+      </li>
+      <li>
+        Crease the long centre line and each short fold. Unfold. Cut along the
+        centre line only between the two outer creases.
+      </li>
+      <li>
+        Fold lengthwise, print facing out. Push the short ends together until
+        the slit forms a diamond. Close the diamond and wrap the cover around
+        the pages.
+      </li>
+    </ol>
+    <button class="primary" id="go">Print or save PDF</button>
+  </dialog>
+  <div id="output"></div>
+  <style id="paperSize"></style>
+</html>

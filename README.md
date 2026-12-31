@@ -4,6 +4,8 @@ Explore 25 campaigns. Design a poster, a square post and a story in one sitting.
 
 **[Open Poster Press →](https://ugur10.github.io/marketing-museum/press/)** · [Explore the collection](https://ugur10.github.io/marketing-museum/)
 
+**[Fold](https://ugur10.github.io/marketing-museum/fold/)** · Turn your prints into an eight-page zine. [Source](fold/)
+
 [![Turning an orbital print into a seascape, changing the type and trying a new palette in Poster Press](docs/demo.gif)](https://ugur10.github.io/marketing-museum/press/)
 
 <details>
