@@ -89,6 +89,24 @@ try {
     [{ version: "1.0.0", operation: "export", code: "PNG_UNAVAILABLE" }],
   );
   assert.equal(await page.inputValue("#title"), "never_record_this");
+  const collected = await design();
+  await page.click("#files");
+  await page.click("#collect");
+  await page.waitForSelector("#prints button");
+  await page.click("#prints button");
+  assert.equal(await page.innerText("#msg"), "Already editing this print");
+  await page.reload();
+  await page.fill("#title", "Another study");
+  await page.click("#files");
+  await page.click("#prints button");
+  assert.deepEqual(await design(), collected);
+  await page.click("#undo");
+  assert.equal((await design()).title, "Another study");
+  await page.click("#files");
+  const prompt = await page.innerText("#assignment");
+  await page.click("#next-task");
+  assert.notEqual(await page.innerText("#assignment"), prompt);
+  await page.click("#exit-files");
   await page.click("header a");
   await page.waitForSelector("[data-index]");
   assert.deepEqual(errors, []);
