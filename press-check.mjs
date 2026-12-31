@@ -35,6 +35,20 @@ try {
   assert.equal(data.readUInt32LE(data.length-22),0x06054b50);
   await page.keyboard.press("Escape");
   assert.deepEqual(await design(), initial);
+  await page.evaluate(() => {
+    const context = HTMLCanvasElement.prototype.getContext;
+    let previews = 0;
+    HTMLCanvasElement.prototype.getContext = function (...args) {
+      if (this.width === 360 && ++previews === 2) {
+        HTMLCanvasElement.prototype.getContext = context;
+        return null;
+      }
+      return context.apply(this, args);
+    };
+  });
+  await page.click("#kit");
+  assert(await page.locator("#campaign").isHidden());
+  assert.deepEqual(JSON.parse(logs.shift()), { version: "1.1.0", operation: "campaign", code: "PREVIEW_FAILED" });
   assert.equal(initial.title, "Offbeat");
   for (const width of [320, 390, 760, 780, 950, 1380]) {
     await page.setViewportSize({ width, height: 740 });

@@ -393,18 +393,24 @@ $("#kit").onclick = () => {
   if (pack.disabled) return;
   edition = { ...d };
   kitStatus.textContent = "";
-  $("#sheets").replaceChildren(...formats.map(format => {
-    const sheet = document.createElement("figure");
-    const preview = document.createElement("canvas");
-    const label = document.createElement("figcaption");
-    const [w,h] = frame(format);
-    preview.width = 360;
-    preview.height = Math.round(360 * h/w);
-    draw(preview, { ...edition, format });
-    label.textContent = w + " × " + h;
-    sheet.append(preview, format, label);
-    return sheet;
-  }));
+  try {
+    $("#sheets").replaceChildren(...formats.map(format => {
+      const sheet = document.createElement("figure");
+      const preview = document.createElement("canvas");
+      const label = document.createElement("figcaption");
+      const [w,h] = frame(format);
+      preview.width = 360;
+      preview.height = Math.round(360 * h/w);
+      draw(preview, { ...edition, format });
+      label.textContent = w + " × " + h;
+      sheet.append(preview, format, label);
+      return sheet;
+    }));
+  } catch {
+    console.error(JSON.stringify({ version:"1.1.0", operation:"campaign", code:"PREVIEW_FAILED" }));
+    message("Preview unavailable. Try again or export a single PNG.");
+    return;
+  }
   campaign.showModal();
 };
 pack.onclick = async () => {
