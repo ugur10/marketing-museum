@@ -148,10 +148,8 @@
       .edition {display:flex;align-items:center;gap:1.6em}
       .edition span:before{content:"";width:.82em;height:.82em;margin-right:.45em;display:inline-block;border-radius:50%;background:#171714}
       .highlights{position:relative;aspect-ratio:1.48}
-      .highlights button{position:absolute;width:43%;left:32%;top:7%;transform:rotate(4deg);box-shadow:0 2px 1px #2e170c47,0 13px 26px #36100266;transition:transform .35s cubic-bezier(.23,1,.32,1)}
-      .highlights button:first-child{left:10%;transform:rotate(-15deg)}
-      .highlights button:nth-child(2){left:53%;transform:rotate(16deg)}
-      .highlights button:is(:focus-visible,:hover){z-index:1;transform:translateY(-4%) rotate(-3deg) scale(1.06)}
+
+
       .tools,.filters,.eras {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
       .tools{justify-content:space-between;padding:38px 0 20px;border-bottom:1px solid}
       .tools h2{font-size:clamp(36px,3.7vw,62px);letter-spacing:-.066em;font-weight:650}
@@ -264,17 +262,10 @@ body:has(#printRoom[open]){overflow:hidden}
  .proofArt{width:min(100%,38dvh)}.lightbox{padding:18px 0}
 }
 @media(prefers-reduced-motion:no-preference){
- @keyframes fan{from{opacity:.3;translate:var(--offset,0) 22%;rotate:var(--turn,-12deg);scale:.84}}
  @keyframes setType{from{opacity:0;clip-path:inset(0 0 100%);translate:0 18px}to{clip-path:inset(0 0 -30%)}}
  @keyframes develop{from{opacity:0;scale:.95}}
  @keyframes spinInk{from{rotate:-90deg;scale:.72}}
- .highlights button:first-child{--offset:58%;--turn:25deg}
- .highlights button:nth-child(2){--offset:-45%;--turn:-28deg;animation-delay:.08s}
- .highlights button{animation:fan .88s cubic-bezier(.23,.87,.18,1) backwards}
- .highlights button:last-child{animation-delay:.15s}
- .highlights:has(button:hover) button:not(:hover){scale:.94;filter:brightness(.87)}
- .highlights button{transition:transform .45s cubic-bezier(.18,.76,.22,1),scale .42s,filter .42s}
- :is(.highlights button:last-child,.item[data-index="3"]):is(:hover,:focus-visible) .print>g,.proofArt .print>g[clip-path="url(#proof-window3)"]{transform-origin:210px 210px;animation:spinInk 1.4s cubic-bezier(.16,.74,.2,1)}
+ :is(.highlights button[onclick="openCase(3)"],.item[data-index="3"]):is(:hover,:focus-visible) .print>g,.proofArt .print>g[clip-path="url(#proof-window3)"]{transform-origin:210px 210px;animation:spinInk 1.4s cubic-bezier(.16,.74,.2,1)}
  .intro i,.exhibit article,.proof aside{animation:setType .56s cubic-bezier(.18,.75,.3,1) backwards}
  .enter:has(.exhibit){animation:none}
  .poster>button span{animation:develop .42s .36s backwards}
@@ -324,6 +315,64 @@ body:has(#printRoom[open]){overflow:hidden}
  @media(max-width:850px){.tours{gap:6px}.tours button{padding:13px 11px;display:flex;align-items:flex-start;flex-direction:column;gap:6px}.tours svg{width:28px;height:28px}.tours b{font-size:16px}.tours small{font-size:11px;letter-spacing:0}}
  @media(prefers-reduced-motion:reduce){.tours svg{transition:none}}
 
+/* Rotating frontispiece */
+.showcase {
+  --room:#211842;--pop:#ffda54;
+  color:#fff8e7;background:var(--room);
+  grid-template-columns:50% 50%;padding:3.2% 4% 2.3%;
+  transition:background .48s;
+}
+.director{align-self:start}
+.showcase h1{font-size:min(8.64vw,137px);margin:8% 0 8% -.05em;letter-spacing:-.072em}
+.showcase h1 i{color:var(--pop);transition:color .45s;font-size:1.22em;padding-left:.28em}
+.showcase p{line-height:1.36;font-weight:430}
+.showcase .edition span:before{background:var(--pop)}
+.rosette{position:absolute;z-index:-1;width:69%;left:38%;top:50%;translate:0 -50%;color:var(--pop);opacity:.35;mask-image:linear-gradient(90deg,transparent,black 24%)}
+#rack{grid-area:1/2/3/3;min-width:0}
+.showcase .highlights{aspect-ratio:1.43;margin:0}
+.showcase .highlights>* {position:absolute;width:46%;top:4%;left:27%;box-shadow:0 1px 2px #10061c6b,0 12px 28px #130e2c77;transform:rotate(-4deg);transform-origin:50% 90%}
+.showcase .highlights button{transition:transform .42s cubic-bezier(.17,.8,.23,1),translate .3s;cursor:zoom-in}
+.showcase .highlights button:last-child:is(:focus-visible,:hover){transform:translateY(-3%) rotate(0) scale(1.06)}
+.showcase .highlights .wing{width:41%;left:17%;top:15%;transform:rotate(-21deg);--fly:-14%;cursor:pointer}
+.showcase .highlights .wing:hover{translate:0 -3%}
+.showcase .highlights .wing:nth-child(2){left:45%;transform:rotate(17deg);--fly:14%}
+.credit{background:var(--room);margin:auto;display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 14px;font-size:14px;line-height:1.18;max-width:100%;transition:background .48s}
+.credit strong{font:600 11px/1.25 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--pop);flex:none}
+.leaf{display:flex;align-items:center;gap:9px;margin-top:6%;align-self:end}
+.leaf button{border:1px solid #fff7;border-radius:50%;width:46px;height:46px;font:24px Arial,sans-serif}
+.leaf button:hover{background:var(--pop);border-color:var(--pop);color:var(--room)}
+.showcase :focus-visible{outline-color:var(--pop)}
+.credit:hover{color:var(--pop)}
+#folio{font:500 14px Archivo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:0 9px}
+.track-print{width:28%;height:14px;background:linear-gradient(90deg,#ffffff77 35%,transparent 35%) 0 0/4.16667% 100%;position:relative}
+.track-print:after{content:"";position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--pop);left:var(--pos);transition:left .28s}
+.tours button{background-image:radial-gradient(#20132514 .6px,transparent .8px);background-size:4px 4px}
+.tours button:before{content:"→";position:absolute;right:6%;font-size:22px}
+.tours button span{padding-left:16px;border-left:1px dashed currentColor}
+.gallery:not(.index) .meta{border-top:1px solid #17171440;padding-top:10px;margin-top:12px}
+@media(min-width:721px) and (max-width:960px){.leaf button{height:40px;width:40px}.credit{font-size:12px}.showcase p{font-size:14px}}
+@media(max-width:850px){.tours button span{padding-left:0;border:0}.tours button:before{top:8px;font-size:17px}}
+@media(max-width:720px){
+ .showcase{display:flex;flex-direction:column;align-items:stretch;padding:6% 6% 5%}
+ .showcase h1{font-size:15.7vw;margin:6.5% 0 7%}
+ .showcase h1 i{padding-left:.72em}
+ .showcase p{font-size:clamp(14px,3.7vw,20px)}
+ .rosette{width:133%;left:-15%;top:63%;opacity:.24;mask-image:linear-gradient(transparent 4%,black 32%,black 70%,transparent)}
+ .showcase .highlights{width:96%;margin:4% auto 0}
+ .leaf{margin:3% 0 0;align-self:center;width:100%;justify-content:center}
+ .track-print{flex:1}
+ .leaf button{width:42px;height:42px}
+ .credit{padding:3px 4px;font-size:13px;gap:8px}
+ .credit strong{font-size:10px;max-width:43%}
+ .showcase .edition{justify-content:space-between}
+}
+@media(prefers-reduced-motion:no-preference){
+ .showcase .highlights>*{animation:unfold .45s cubic-bezier(.18,.75,.25,1) backwards}
+ @keyframes unfold{from{opacity:.2;scale:.88;translate:var(--fly,0) 12%;rotate:8deg}}
+ .rosette{animation:roll 3.6s ease-out}
+ @keyframes roll{from{rotate:-15deg}}
+}
+@media(prefers-reduced-motion:reduce){.showcase *,.showcase,.track-print:after{transition:none!important}}
     </style>
   </head>
   <body>
@@ -881,7 +930,7 @@ body:has(#printRoom[open]){overflow:hidden}
       }
       let indexMode = false;
       function nav() {
-        return `<nav><button class="mark" onclick="era=0;search='';gallery('All')" aria-label="Marketing Museum home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"/></svg></button><a class="to-press" href="press/index.html">Poster Press <span>↗︎</span></a><button class="compare" onclick="compare()">Compare two →</button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
+        return `<nav><button class="mark" onclick="era=0;search='';gallery('All')" aria-label="Marketing Museum home"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M0 32V0L11 15L22 0V32H15V20L11 26L7 20V32ZM22 32V0L33 15L44 0V32H37V20L33 26L29 20V32Z"/></svg></button><a class="to-press" href="press/index.html">Poster Press <span>→</span></a><button class="compare" onclick="compare()">Compare two →</button><button onclick="gallery('Saved')">Notebook (${exhibits.filter((_, i) => notes[i]?.saved).length})</button></nav>`;
       }
       let search = "",
         reverse = false;
@@ -956,7 +1005,7 @@ body:has(#printRoom[open]){overflow:hidden}
         gallery(filter);
         if(returnTarget) document.querySelector(returnTarget)?.focus?.({preventScroll:true});
         window.scrollTo(0,returnTop);
-        if(returnTarget) transfer(from,document.querySelector(returnTarget+" .print"));
+        if(returnTarget && returnTarget!==".credit") transfer(from,document.querySelector(returnTarget+" .print"));
       }
       function tour(theme) {
         gallery(theme === filter ? "All" : theme);
@@ -973,6 +1022,53 @@ body:has(#printRoom[open]){overflow:hidden}
         return `<div class="tours" role="group" aria-label="Curated collections">${selections.map(([theme,title,color,mark]) =>
           `<button style="--ticket:${color}" data-tour="${theme}" aria-pressed="${theme===filter}" onclick="tour('${theme}')">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="${mark}"/></svg><span><small>${exhibits.filter(e=>e[3]===theme).length} studies</small><b>${title}</b></span></button>`).join("")}</div>`;
+      }
+      // Start with contrasting inks, then cycle through the chronological archive.
+      const opening = [5, 0, 7, 4, 1, 3];
+      const rotation = [...opening.slice(0,-1), ...timeline().filter(i=>!opening.includes(i)), opening.at(-1)];
+      let feature = 0;
+      function featuredAt(n) {
+        return rotation[(n % rotation.length + rotation.length) % rotation.length];
+      }
+      function featuredPrints(n) {
+        const i = featuredAt(n);
+        const [brand,year,title] = exhibits[i];
+        const print = (j, role) => art(j).replaceAll("grain"+j,role+"-grain"+j).replaceAll("window"+j,role+"-window"+j);
+        return `<div class="highlights">
+          <button class="wing" aria-label="Show preceding print" onclick="leaf(-1);document.querySelector('.highlights button:last-child').focus({preventScroll:true})">${print(featuredAt(n-1),"left")}</button>
+          <button class="wing" aria-label="Show following print" onclick="leaf(1);document.querySelector('.highlights button:last-child').focus({preventScroll:true})">${print(featuredAt(n+1),"right")}</button>
+          <button aria-label="Open ${brand} study" onclick="openCase(${i})">${print(i,"center")}</button>
+        </div>
+        <button class="credit" onclick="openCase(${i})"><strong>${brand} · ${year}</strong><span>${title} →</span></button>`;
+      }
+      function leaf(step) {
+        feature = (feature+step+rotation.length)%rotation.length;
+        document.querySelector("#rack").innerHTML = featuredPrints(feature);
+        dress();
+      }
+      function dress() {
+        const room = document.querySelector(".showcase");
+        if (!room?.isConnected) return;
+        const [ink,paper] = [["#211842","#ffda54"],["#172f2e","#ff986d"],["#46221d","#bfdaf9"],["#152b52","#ffc0db"]][feature%4];
+        room.style.setProperty("--room",ink);
+        room.style.setProperty("--pop",paper);
+        document.querySelector("#folio").textContent=String(feature+1).padStart(2,"0")+" / "+rotation.length;
+        const activeMark = document.querySelector(".track-print");
+        activeMark.style.setProperty("--pos",100*feature/(rotation.length-1)+"%");
+      }
+      function salon() {
+        const lines=Array.from({length:44},(_,j)=>`<ellipse rx="285" ry="140" transform="rotate(${j*4.1})"/>`).join("");
+        return `<section class="intro showcase" aria-label="Featured posters"
+          onkeydown="if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();const inRack=event.target.closest('#rack');leaf(event.key==='ArrowRight'?1:-1);if(inRack)document.querySelector('.highlights button:last-child').focus({preventScroll:true})}">
+          <svg class="rosette" viewBox="-290 -290 580 580" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true">${lines}</svg>
+          <div class="director"><div class="edition"><span>Campaign archive</span>1947 — 2019</div>
+          <h1>Marketing <i>Museum</i></h1>
+          <p>25 campaigns. 25 original prints.<br>Look closer at what made them work or fail.</p></div>
+          <div id="rack" aria-live="polite" aria-atomic="true">${featuredPrints(feature)}</div>
+          <div class="leaf"><button aria-label="Previous featured poster" onclick="leaf(-1)">←</button>
+          <button aria-label="Next featured poster" onclick="leaf(1)">→</button>
+          <b id="folio"></b><span class="track-print"></span></div>
+        </section>`;
       }
       function gallery(f) {
         const atTools = document.querySelector("#collection")?.getBoundingClientRect?.().top;
@@ -994,8 +1090,7 @@ body:has(#printRoom[open]){overflow:hidden}
         if (reverse) list.reverse();
         show(
           nav() +
-            `<main class="enter">${f==="Saved" ? '<section class="intro"><h1>Notebook</h1><p>Drafts saved in this browser.</p></section>' : `<section class="intro"><div><div class="edition"><span>Independent archive</span>1947 — 2019</div><h1>Marketing <i>Museum</i></h1><p>25 campaigns that changed how we buy. <br>Study the idea. Write your own version.</p></div>
- <div class="highlights">${[5,0,3].map(i=>`<button aria-label="Open ${exhibits[i][0]} study" onclick="openCase(${i})">${art(i).replaceAll("grain"+i,"featured-grain"+i).replaceAll("window"+i,"featured-window"+i)}</button>`).join("")}</div></section>`}
+            `<main class="enter">${f==="Saved" ? '<section class="intro"><h1>Notebook</h1><p>Drafts saved in this browser.</p></section>' : salon()}
  ${f === "Saved" ? "" : tours()}
  <section id="collection"><div class="tools"><h2>${f==="Saved"?"Saved studies":"Collection"} <sup id="count"></sup></h2> <div class="filters"><select aria-label="Collection" onchange="gallery(this.value)">${["All", "Action", "Identity", "Restraint", "Participation", "Missteps", "Saved"].map((t) => `<option value="${t}" ${t === f ? "selected" : ""}>${t === "All" ? "All campaigns" : t}</option>`).join("")}</select>
  <input type="search" aria-label="Search collection" placeholder="Search the archive" oninput="narrow(this.value)">
@@ -1019,6 +1114,7 @@ body:has(#printRoom[open]){overflow:hidden}
  <section class="gallery ${indexMode ? "index" : ""}">${list.map((i) => `<button class="item" data-index="${i}" onclick="openCase(${i})">${art(i)}<div class="meta">${exhibits[i][0]} &nbsp; / &nbsp; ${exhibits[i][1]} <span>${notes[i]?.saved ? "Saved" : "→"}</span></div><h2>${exhibits[i][2]}</h2></button>`).join("")}</section>
  </section><footer>Independent studies · Original interpretive posters · 1947–2019</footer></main>`,
         );
+        dress();
         document.querySelector("input").value = search;
         narrow(search);
         if(control>=0){
@@ -1103,7 +1199,7 @@ body:has(#printRoom[open]){overflow:hidden}
         const source=document.activeElement?.querySelector?.(".print")?.getBoundingClientRect();
         if(document.querySelector("#collection")?.isConnected){
           returnTop=window.scrollY;
-          returnTarget=document.activeElement?.closest(".highlights") ? `.highlights button[onclick="openCase(${i})"]` : `.item[data-index="${i}"]`;
+          returnTarget=document.activeElement?.closest("#rack") ? (document.activeElement.matches(".credit") ? ".credit" : ".highlights button:last-child") : `.item[data-index="${i}"]`;
         }
         const path = timeline().filter(
           (j) =>
@@ -1120,7 +1216,7 @@ body:has(#printRoom[open]){overflow:hidden}
           exhibits[i];
         show(
           nav() +
-            `<main class="enter"><section class="exhibit"><div class="poster"><button onclick="document.getElementById('printRoom').showModal()">${art(i)}<span>View full poster ↗︎</span></button>${printRoom(i,path)}
+            `<main class="enter"><section class="exhibit"><div class="poster"><button onclick="document.getElementById('printRoom').showModal()">${art(i)}<span>View full poster →</span></button>${printRoom(i,path)}
  ${path.length>1 && path.includes(i) ? `<div class="room-nav"><button onclick="openCase(${path[(path.indexOf(i)+path.length-1)%path.length]})">Previous</button><b>${path.indexOf(i)+1} / ${path.length}</b><button onclick="openCase(${nextId})">Next</button></div>` : ""}<div class="caption">Study ${String(i + 1).padStart(2, "0")} / 25 · Interpretive poster</div></div>
  <article><button onclick="back()">← Back to collection</button>
  <div class="meta">${name} &nbsp; / &nbsp; ${year} &nbsp; / &nbsp; ${theme}</div><h1>${title}</h1>

@@ -130,3 +130,18 @@ check("Print room steps through the filtered timeline and wraps in either direct
  assert.ok(root.innerHTML.includes("turnPrint("+studies.at(-1)+",-1)"))
  assert.ok(root.innerHTML.includes("turnPrint("+studies[1]+",1)"))
 `)
+
+check("Featured prints wrap through all 25 works without changing the collection", `
+ const seen = new Set()
+ filter = 'Restraint'
+ const before = timeline()
+ for(let i=0;i<25;i++) {
+   seen.add(featuredAt(i))
+   assert.ok(featuredPrints(i).includes(exhibits[featuredAt(i)][0]))
+ }
+ assert.equal(seen.size,25)
+ assert.equal(featuredAt(-1),featuredAt(24))
+ assert.equal(featuredAt(25),featuredAt(0))
+ assert.deepEqual(timeline(),before)
+ assert.equal(filter,'Restraint')
+`)
