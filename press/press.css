@@ -497,3 +497,26 @@ p {
   header {padding-inline:7px}
   #export {font-size:12px;margin-left:2px;padding-inline:7px}
 }
+
+#folio {width:min(462px,94vw);max-height:92dvh;overscroll-behavior:contain}
+#folio .file-actions{display:flex;gap:8px;margin:16px 0 20px}
+.file-actions #save-design,.file-actions #open-design {margin:0;font-size:14px;padding:10px 6px}
+#folio .shelf {border-top:1px solid var(--rule);padding-top:12px}
+#folio .shelf .heading{margin:0 0 8px}
+#shelf-title {margin:0;font-size:21px;letter-spacing:-.04em}
+#collect{background:#e5e0fa;color:#302082;font-size:14px;font-weight:600;border-radius:32px;padding:0 14px}
+#collect:hover{background:#d4cbff}
+#prints {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#prints button {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#ebe9e1;font-size:12px;padding:12px 8px 8px}
+#prints canvas {display:block;width:100%;height:96px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 3px 3px #251e0a30)}
+#more-prints[hidden]{display:none}
+#shelf-status{display:block;color:#57564e;margin-top:10px;line-height:1.45}
+.challenge {margin-top:18px;padding:8px 16px 18px;background:#eff2b2;color:#183f32;border-radius:9px}
+.challenge div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.challenge span {text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.07em}
+.challenge button {font-size:13px;text-decoration:underline;text-underline-offset:4px;padding:0 2px}
+#folio #assignment {color:inherit;margin:4px 0 0;font:italic 20px/1.2 Georgia,serif}
+@media(prefers-reduced-motion:no-preference){
+  #prints canvas {transition:transform .25s ease}
+  #prints button:is(:hover,:focus-visible) canvas{transform:translateY(-3px) rotate(-4deg)}
+}

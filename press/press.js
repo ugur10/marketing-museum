@@ -217,7 +217,9 @@ $("#files").onclick = () => {
   $("#proof-style").textContent = d.format + " / " + styles[d.style];
   $("#proof-detail").textContent = palettes[d.paper][0] + " · " + (d.serif ? "Italic" : "Sans");
   $("#file-error").textContent = "";
+  displayPrints();
   folio.showModal();
+  folio.scrollTop = 0;
 };
 $("#exit-files").onclick = () => folio.close();
 function fileFailure(operation, code, text) {
@@ -258,3 +260,89 @@ fileInput.onchange = async () => {
       fileFailure("open", "INVALID_DESIGN", "Choose a Poster Press design file (.press.json). Your current design is unchanged.");
   }
 };
+
+// Independent records keep collecting in two windows from replacing a shelf.
+const printPrefix = "museum.press.print.v1.";
+const pageSize = 6;
+function displayPrints(limit = pageSize) {
+  const rack = $("#prints");
+  const status = $("#shelf-status");
+  const more = $("#more-prints");
+  rack.replaceChildren();
+  more.hidden = true;
+  try {
+    const keys = Object.keys(localStorage).filter(k => k.startsWith(printPrefix)).sort().reverse();
+    const items = [];
+    let skipped = 0;
+    for (const key of keys) {
+      const text = localStorage.getItem(key);
+      try {
+        if (!text || text.length > 8192) throw Error();
+        items.push(decodePoster(text));
+      } catch {
+        skipped++;
+      }
+      if (items.length === limit) break;
+    }
+    items.forEach((item, i) => {
+      const tile = document.createElement("button");
+      const print = document.createElement("canvas");
+      print.width = 204;
+      print.height = Math.round(print.width * frame(item.format)[1] / 2160);
+      draw(print, item);
+      const title = item.title || "Untitled";
+      tile.setAttribute("aria-label", "Open print " + (i + 1) + ", " + title + ", " + styles[item.style] + ", " + palettes[item.paper][0]);
+      tile.append(print, title);
+      tile.onclick = () => {
+        set(item, true);
+        folio.close();
+        message("Print opened · Undo to go back");
+      };
+      rack.append(tile);
+    });
+    more.hidden = items.length + skipped >= keys.length;
+    more.onclick = () => displayPrints(limit + pageSize);
+    status.textContent = items.length
+      ? "Choose a print to edit it. Save a file to keep a backup."
+      : "Keep an editable copy in this browser.";
+    if (skipped) fileFailure("collection", "INVALID_PRINT", "Some saved prints could not be read.");
+  } catch {
+    status.textContent = "Use Save design to keep a copy on this device.";
+    fileFailure("collection", "STORAGE_UNAVAILABLE", "Browser storage unavailable.");
+  }
+}
+$("#collect").onclick = () => {
+  const encoded = encodePoster(d);
+  const status = $("#shelf-status");
+  $("#file-error").textContent = "";
+  try {
+    const keys = Object.keys(localStorage).filter(k => k.startsWith(printPrefix));
+    if (keys.some(k => localStorage.getItem(k) === encoded)) {
+      status.textContent = "Already in your collection. Change the design to keep a new edition.";
+      return;
+    }
+    localStorage.setItem(printPrefix + Date.now() + "." + Math.random(), encoded);
+    displayPrints();
+    status.textContent = "Collected in this browser. Choose any print to edit it.";
+  } catch {
+    fileFailure("collection", "SAVE_FAILED", "Couldn’t collect this print. Use Save design to keep a copy.");
+  }
+};
+const briefs = [
+  "Sell a silent concert. Use one word and let the space around it do the talking.",
+  "Announce a night train. Turn the lines in Dune into the feeling of a platform rushing past.",
+  "Make a festival poster legible from across the street. Try a two-word title in Ink.",
+  "Promote a midnight swim. Use the Lake palette and push the shape halfway off the page.",
+  "Design a pair for the same event. Keep the words and change only the colour. Which feels more urgent?",
+  "Make a square invitation for a garden opening. Crop Bloom until a petal becomes a path.",
+];
+let brief = 0;
+function assignBrief() {
+  $("#edition").textContent = "Studio exercise  /  0" + (brief + 1);
+  $("#assignment").textContent = briefs[brief];
+}
+$("#next-task").onclick = () => {
+  brief = (brief + 1) % briefs.length;
+  assignBrief();
+};
+assignBrief();

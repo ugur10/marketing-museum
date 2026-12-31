@@ -97,7 +97,7 @@
             ><label>Date & time<input id="date" maxlength="45" /></label>
           </div>
         </section>
-        <p>Drag the artwork to reposition it. Keep an editable copy in Design files, or export a PNG.</p>
+        <p>Drag the artwork to reposition it. Find print challenges and your collection in Design files.</p>
       </aside>
     </main>
     <dialog id="folio" aria-labelledby="folio-title">
@@ -111,9 +111,23 @@
         <canvas id="proof-art" aria-hidden="true"></canvas>
         <div><small id="proof-style"></small><strong id="proof-title"></strong><span id="proof-detail"></span></div>
       </div>
-      <p>Save an editable copy to this device. Open it here later to change the artwork or text.</p>
+      <div class="file-actions">
       <button id="save-design">Save design (.json)</button>
       <button id="open-design">Open design…</button>
+      </div>
+      <section class="shelf" aria-labelledby="shelf-title">
+        <div class="heading">
+          <h3 id="shelf-title">My prints</h3>
+          <button id="collect">+ Collect print</button>
+        </div>
+        <div id="prints"></div>
+        <button id="more-prints" hidden>Show more</button>
+        <small id="shelf-status" role="status"></small>
+      </section>
+      <div class="challenge">
+        <div><span id="edition"></span><button id="next-task">Next brief →</button></div>
+        <p id="assignment" aria-live="polite"></p>
+      </div>
       <input id="design-file" type="file" accept=".json,application/json" hidden />
       <div id="file-error" role="alert"></div>
     </dialog>
