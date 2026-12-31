@@ -20,3 +20,5 @@ Open `index.html` in a browser. No installation required.
 Run `node --test` with Node.js 22+. To refresh the screenshots, install Playwright with `npm install --no-save --package-lock=false playwright@1.56.1`, then run `npx playwright install chromium` followed by `node capture.mjs` and `node press-check.mjs`.
 
 </details>
+
+The [MIT License](LICENSE) covers the museum and Poster Press code. Ugur Yavas retains rights to the original editorial text and illustrations. Campaign material and trademarks belong to their respective owners. [Font notices](type.css)
