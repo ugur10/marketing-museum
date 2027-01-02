@@ -34,6 +34,16 @@ test("Undo and redo change the whole design, and new changes discard old futures
   assert.equal(h.canRedo, false);
 });
 
+test("Remembered designs restore, and corrupt storage falls back", async () => {
+  const { rememberDesign, recallDesign, studySeed } = await import("./press/model.js");
+  const sample = design({ title: "Night train", paper: 3, format: "Story" });
+  assert.deepEqual(recallDesign(rememberDesign(sample)), sample);
+  assert.deepEqual(recallDesign("not json"), design());
+  assert.deepEqual(recallDesign(""), design());
+  const seed = studySeed("just-do-it");
+  assert.equal(seed.title, "Move");
+  assert.equal(studySeed("missing"), null);
+});
 test("Editable files round-trip every setting, without retaining unrecognized data", async () => {
   const { encodePoster, decodePoster } = await import("./press/model.js");
   const sample = design({

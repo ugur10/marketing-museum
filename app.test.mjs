@@ -4,6 +4,10 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+test("Startup keeps a study hash instead of forcing the collection", () => {
+  assert.match(html, /studyFromHash\(location\.hash\) >= 0/);
+  assert.match(html, /applyRoute\(\)/);
+});
 const js = html.split("<script>")[1].split("</script>")[0];
 
 // Each test gets a new storage partition and minimal document.
@@ -144,4 +148,31 @@ check("Featured prints wrap through all 25 works without changing the collection
  assert.equal(featuredAt(25),featuredAt(0))
  assert.deepEqual(timeline(),before)
  assert.equal(filter,'Restraint')
+`)
+
+check("Search matches insight and prompt text", `
+  search='permanence';
+  assert.ok(matches(6));
+  search='three-word';
+  assert.ok(matches(0));
+  search='jacket';
+  assert.ok(matches(2));
+`)
+
+check("Study hashes resolve and unknown hashes stay empty", `
+  assert.equal(studyFromHash('#study/just-do-it'), 0);
+  assert.equal(studyFromHash('#study/a-diamond-is-forever'), 6);
+  assert.equal(studyFromHash('#study/missing-campaign'), -1);
+  assert.equal(studyFromHash('#notebook'), -1);
+  assert.equal(studyHash(0), '#study/just-do-it');
+`)
+
+check("Related studies share a theme and skip the current campaign", `
+  const related = relatedStudies(0);
+  assert.ok(related.length >= 2);
+  assert.ok(related.every(i => i !== 0 && exhibits[i][3] === 'Action'));
+  assert.equal(related.length, exhibits.filter((e,i) => i !== 0 && e[3] === 'Action').length);
+  openCase(0);
+  assert.match(root.innerHTML, /Related studies/);
+  assert.match(root.innerHTML, /press\\/index.html\\?from=just-do-it/);
 `)

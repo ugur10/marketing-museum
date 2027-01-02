@@ -70,6 +70,55 @@ function encodePoster(state) {
   return JSON.stringify({ app: "Poster Press", version: 1, design: state });
 }
 
+const studySeeds = {
+  "just-do-it": ["Move", "Nike · 1988", 0, 0],
+  "share-a-coke": ["Share", "Coca-Cola · 2011", 1, 4],
+  "dont-buy-this-jacket": ["Less", "Patagonia · 2011", 2, 5],
+  "wrapped": ["Replay", "Spotify · 2016", 3, 1],
+  "shot-on-iphone-challenge": ["Focus", "Apple · 2019", 0, 3],
+  "rebuild-the-world": ["Rebuild", "LEGO · 2019", 1, 2],
+  "a-diamond-is-forever": ["Forever", "De Beers · 1947", 2, 5],
+  "think-small": ["Small", "Volkswagen · 1959", 3, 3],
+  "we-try-harder": ["Second", "Avis · 1962", 0, 4],
+  "daisy": ["Count", "Johnson campaign · 1964", 1, 5],
+  "hilltop": ["Chorus", "Coca-Cola · 1971", 2, 2],
+  "1984": ["Break", "Apple · 1984", 3, 0],
+  "wheres-the-beef": ["Proof", "Wendy’s · 1984", 0, 4],
+  "new-coke": ["Return", "Coca-Cola · 1985", 1, 5],
+  "number-fever": ["349", "Pepsi · 1992", 2, 0],
+  "free-flights": ["Away", "Hoover · 1992", 3, 3],
+  "got-milk": ["Missing", "Milk Board · 1993", 0, 5],
+  "think-different": ["Different", "Apple · 1997", 1, 1],
+  "whassup": ["Hello", "Budweiser · 1999", 2, 2],
+  "campaign-for-real-beauty": ["Real", "Dove · 2004", 3, 4],
+  "the-million-dollar-homepage": ["Pixels", "Alex Tew · 2005", 0, 0],
+  "the-man-your-man-could-smell-like": ["Switch", "Old Spice · 2010", 1, 2],
+  "dumb-ways-to-die": ["Careful", "Metro Trains · 2012", 2, 4],
+  "ice-bucket-challenge": ["Pass", "ALS community · 2014", 3, 3],
+  "fearless-girl": ["Stand", "State Street · 2017", 0, 5],
+};
+function rememberDesign(state) {
+  return encodePoster(design(state));
+}
+function recallDesign(text) {
+  try {
+    return decodePoster(text);
+  } catch {
+    return design();
+  }
+}
+function studySeed(slug) {
+  const seed = studySeeds[slug];
+  if (!seed) return null;
+  return design({
+    title: seed[0],
+    subtitle: seed[1],
+    place: "Marketing Museum",
+    date: "Study edition",
+    style: seed[2],
+    paper: seed[3],
+  });
+}
 function decodePoster(text) {
   const file = JSON.parse(text);
   if (file?.app !== "Poster Press" || file.version !== 1) throw Error("Unknown format");
@@ -89,4 +138,4 @@ function decodePoster(text) {
       !inRange(state.density, 12, 104)) throw Error("Invalid design");
   return design(state);
 }
-if (typeof module !== "undefined") module.exports = { frame, design, historyFor, encodePoster, decodePoster };
+if (typeof module !== "undefined") module.exports = { frame, design, historyFor, encodePoster, decodePoster, rememberDesign, recallDesign, studySeed };

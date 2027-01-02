@@ -9,7 +9,7 @@ Explore 25 campaigns. Design a poster, a square post and a story in one sitting.
 <details>
 <summary>Usage and local setup</summary>
 
-Use the arrow keys on the featured poster to flip through the archive, or browse by era and theme. Each campaign includes sources, an original illustration and the customer insight behind it. In the [print room](docs/print-room.gif), separate the type from the art. Your notes stay in this browser.
+Use the arrow keys on the featured poster to flip through the archive, or browse by era and theme. Press `/` to search titles, years and study notes. Each campaign has a shareable address, related studies and a link into Poster Press. In the [print room](docs/print-room.gif), separate the type from the art. Your notes stay in this browser. Poster Press also restores the last design you were editing.
 
 In Poster Press, drag the art or use the arrow keys. Open **Design files** for six creative briefs and a shelf of your own prints. The shelf stays in this browser. Choose **Campaign kit** for a ZIP with three 2160 px wide PNGs and an editable design file.
 

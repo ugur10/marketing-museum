@@ -1,7 +1,28 @@
 "use strict";
 const $ = (s) => document.querySelector(s);
-const historyList = historyFor(design());
+const currentKey = "museum.press.current.v1";
+function startingDesign() {
+  try {
+    const from = new URLSearchParams(location.search).get("from");
+    const seed = from && studySeed(from);
+    if (seed) {
+      history.replaceState(null, "", location.pathname);
+      return seed;
+    }
+  } catch {}
+  try {
+    return recallDesign(localStorage.getItem(currentKey) || "");
+  } catch {
+    return design();
+  }
+}
+const historyList = historyFor(startingDesign());
 let d = historyList.current;
+function rememberCurrent() {
+  try {
+    localStorage.setItem(currentKey, rememberDesign(d));
+  } catch {}
+}
 const art = $("#art");
 const inputs = ["title", "subtitle", "place", "date", "density", "turn"].map((id) => $("#" + id));
 const motion = () => !matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -52,6 +73,7 @@ function paint() {
   on(".inks", d.paper);
   on("#type", Number(d.serif));
   draw(art, d);
+  rememberCurrent();
 }
 for (const input of inputs) {
   input.oninput = () => {
