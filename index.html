@@ -194,6 +194,13 @@
       .pair select{width:100%;margin-bottom:24px}
       .pair>div{min-width:0}
       .pair p{margin:18px 0}
+      .press-link{margin:8px 0 0}
+      .press-link a{font-weight:650}
+      .related{margin:28px 0 8px}
+      .related div{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+      .related button{display:grid;gap:8px;text-align:left;min-height:0}
+      .related svg{box-shadow:0 8px 16px #30281722}
+      .related span{font-size:13px;line-height:1.3}
       .pair svg{max-height:49vh;width:auto;max-width:100%;margin:auto}
       @media(max-width:960px){
         .tools{padding-top:25px}
@@ -953,14 +960,42 @@ body:has(#printRoom[open]){overflow:hidden}
         a.download = "Campaign notebook.txt";
         a.click();
       }
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .normalize("NFKD")
+          .replace(/['’]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+      }
+      function studyHash(i) {
+        return "#study/" + slugify(exhibits[i][2]);
+      }
+      function studyFromHash(hash) {
+        const slug = String(hash || "").replace(/^#study\//, "");
+        if (!String(hash || "").startsWith("#study/")) return -1;
+        return exhibits.findIndex((e) => slugify(e[2]) === slug);
+      }
+      function relatedStudies(i) {
+        return timeline().filter(
+          (j) => j !== i && exhibits[j][3] === exhibits[i][3],
+        );
+      }
+      function writeHash(hash) {
+        try {
+          if (location.hash === hash) return;
+          history.replaceState(null, "", hash || location.pathname + location.search);
+        } catch {}
+      }
       function matches(i) {
+        const haystack = exhibits[i]
+          .filter((part) => typeof part === "string" || typeof part === "number")
+          .concat(notesOnDesign[i] || [])
+          .join(" ")
+          .toLowerCase();
         return (
           (!era || Math.floor(exhibits[i][1] / 10) * 10 === era) &&
-          exhibits[i]
-            .slice(0, 4)
-            .join(" ")
-            .toLowerCase()
-            .includes(search.trim().toLowerCase())
+          haystack.includes(search.trim().toLowerCase())
         );
       }
       function narrow(value) {
@@ -976,6 +1011,7 @@ body:has(#printRoom[open]){overflow:hidden}
       function compare() {
         returnTop = 0;
         returnTarget = null;
+        writeHash("#compare");
         const choices = exhibits
           .map((e, i) => `<option value="${i}">${e[0]} · ${e[1]}</option>`)
           .join("");
@@ -1070,6 +1106,15 @@ body:has(#printRoom[open]){overflow:hidden}
           <b id="folio"></b><span class="track-print"></span></div>
         </section>`;
       }
+      function applyRoute() {
+        try {
+          const i = studyFromHash(location.hash);
+          if (i >= 0) openCase(i);
+          else if (location.hash === "#compare") compare();
+          else if (location.hash === "#notebook") gallery("Saved");
+          else gallery("All");
+        } catch {}
+      }
       function gallery(f) {
         const atTools = document.querySelector("#collection")?.getBoundingClientRect?.().top;
         const tools = ".filters select, .filters button, .eras button";
@@ -1081,6 +1126,7 @@ body:has(#printRoom[open]){overflow:hidden}
         }
 
         filter = f;
+        writeHash(f === "Saved" ? "#notebook" : "");
         const list = timeline().filter(
           (i) =>
             f === "All" ||
@@ -1212,8 +1258,10 @@ body:has(#printRoom[open]){overflow:hidden}
         const nextId = path[(path.indexOf(i) + 1) % path.length];
 
         active = i;
+        writeHash(studyHash(i));
         const [name, year, title, theme, , , fact, reading, exercise, url] =
           exhibits[i];
+        const related = relatedStudies(i);
         show(
           nav() +
             `<main class="enter"><section class="exhibit"><div class="poster"><button onclick="document.getElementById('printRoom').showModal()">${art(i)}<span>View full poster →</span></button>${printRoom(i,path)}
@@ -1226,6 +1274,8 @@ body:has(#printRoom[open]){overflow:hidden}
  <h3>${theme === "Missteps" ? "Positioning &amp; lesson" : "Positioning"}</h3><p>${exhibits[i][11] ?? notesOnDesign[i][1]}</p>
  <div class="exercise"><h3>Your turn</h3><label for="draft">${exercise}</label><textarea id="draft" placeholder="Write a first draft…" maxlength="3000"></textarea>
  <button id="save" onclick="saveNote()">Save to notebook</button><small id="status" role="status"></small></div>
+ <p class="press-link"><a href="press/index.html?from=${slugify(title)}">Make a poster from this study →</a></p>
+ ${related.length ? `<section class="related"><h3>Related studies</h3><div>${related.map((j) => `<button onclick="openCase(${j})">${art(j)}<span>${exhibits[j][0]} · ${exhibits[j][2]}</span></button>`).join("")}</div></section>` : ""}
  ${path.length > 1 ? `<button class="next" onclick="openCase(${nextId})">Next · ${exhibits[nextId][0]} →</button>` : '<button class="next" onclick="back()">Return to collection →</button>'}</article></section></main>`,
         );
         transfer(source,document.querySelector(".poster>button .print"));
@@ -1267,7 +1317,35 @@ body:has(#printRoom[open]){overflow:hidden}
           };
         persist();
       }
-      gallery("All");
+      try {
+        if (
+          studyFromHash(location.hash) >= 0 ||
+          location.hash === "#compare" ||
+          location.hash === "#notebook"
+        )
+          applyRoute();
+        else gallery("All");
+      } catch {
+        gallery("All");
+      }
+      try {
+        addEventListener("hashchange", applyRoute);
+        addEventListener("keydown", (e) => {
+          if (e.key === "/" && !e.target.closest("input,textarea,select")) {
+            const field = document.querySelector('input[type="search"]');
+            if (field) {
+              e.preventDefault();
+              field.focus();
+            }
+          }
+          if (
+            e.key === "Escape" &&
+            document.querySelector(".exhibit") &&
+            !document.querySelector("#printRoom[open]")
+          )
+            back();
+        });
+      } catch {}
     </script>
   </body>
 </html>
